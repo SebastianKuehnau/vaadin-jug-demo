@@ -16,7 +16,6 @@ import com.vaadin.flow.router.Layout;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
-import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 import java.util.List;
 
@@ -48,7 +47,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     }
 
     private void addDrawerContent() {
-        Span appName = new Span("My Showcase App");
+        Span appName = new Span("Vaadin JUG Demo");
         appName.getStyle().set("font-weight", "600").set("font-size", "var(--aura-font-size-l)");
         Header header = new Header(appName);
 

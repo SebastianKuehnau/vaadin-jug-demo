@@ -11,7 +11,7 @@ Run it locally, explore the examples, and use it as a starting point for your ow
 
 ## 🛠 Tech Stack
 
-* **Java 21**
+* **Java 25**
 * **Spring Boot**
 * **Vaadin Flow**
 * **Spring AI** (with OpenAI integration)
@@ -24,7 +24,7 @@ Run it locally, explore the examples, and use it as a starting point for your ow
 
 ### Prerequisites
 
-* JDK 17+ (recommended: 21)
+* JDK 25+ (recommended: 25)
 * Internet access (for frontend dependencies & AI calls)
 * Maven not required globally → use included `./mvnw`
 * Temporary requirement: a valid **OpenAI API key**

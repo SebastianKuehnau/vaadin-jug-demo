@@ -3,16 +3,16 @@ package org.vaadin.demo;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.component.page.Push;
-import javax.sql.DataSource;
-
 import com.vaadin.flow.theme.aura.Aura;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.ApplicationDataSourceScriptDatabaseInitializer;
 import org.springframework.boot.sql.autoconfigure.init.SqlInitializationProperties;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.vaadin.demo.data.SamplePersonRepository;
+import org.vaadin.demo.repository.CustomerRepository;
+
+import javax.sql.DataSource;
 
 /**
  * The entry point of the Spring Boot application.
@@ -30,7 +30,7 @@ public class Application implements AppShellConfigurator {
     @Bean
     ApplicationDataSourceScriptDatabaseInitializer customInitializer(DataSource dataSource,
                                                                      SqlInitializationProperties properties,
-                                                                     SamplePersonRepository repository) {
+                                                                     CustomerRepository repository) {
         // Only run schema.sql/data.sql when the DB is empty
         return new ApplicationDataSourceScriptDatabaseInitializer(dataSource, properties) {
             @Override
