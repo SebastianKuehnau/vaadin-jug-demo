@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.stream.Stream;
 
-@Menu(icon = LineAwesomeIconUrl.TABLE_SOLID)
+@Menu(icon = LineAwesomeIconUrl.TABLE_SOLID, order = 1)
 @PageTitle("Customer List")
 @Route("customer-list")
 public class CustomerListView extends VerticalLayout {
@@ -42,8 +42,10 @@ public class CustomerListView extends VerticalLayout {
         filterField.setPlaceholder("filter for ...");
         filterField.setClearButtonVisible(true);
         filterField.setWidthFull();
+
         var filterButton = new Button("Filter", e -> onFilter(filterField.getValue()));
         filterButton.addThemeVariants(ButtonVariant.TERTIARY);
+
         var filterLayout = new HorizontalLayout(filterField, filterButton);
         filterLayout.setWidthFull();
         add(filterLayout);
