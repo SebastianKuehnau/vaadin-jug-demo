@@ -40,9 +40,9 @@ public class FormFillerTab extends FlexLayout {
         input.setPlaceholder("E.g. paste an e-mail or describe the expense…");
         input.setWidthFull();
         input.setMinRows(8);
-        Button fillButton = new Button("Fill form", _ -> fill());
+        var fillButton = new Button("Fill form", _ -> fill());
         fillButton.addThemeVariants(ButtonVariant.PRIMARY);
-        VerticalLayout textColumn = new VerticalLayout(new H3("1. Text"), input, fillButton,
+        var textColumn = new VerticalLayout(new H3("1. Text"), input, fillButton,
                 new PromptSuggestions(input::setValue,
                         "Taxi from Vienna airport to the hotel on 12.11., 38,50 € incl. 10% VAT, paid cash",
                         "Lunch with a customer at Figlmüller yesterday, 86 EUR on the company card",
@@ -51,8 +51,8 @@ public class FormFillerTab extends FlexLayout {
         textColumn.setWidth(null);
 
         // Right: the expense form.
-        Button clearButton = new Button("Clear", _ -> form.getBinder().readBean(new Expense()));
-        VerticalLayout formColumn = new VerticalLayout(new H3("2. Expense"), form, clearButton);
+        var clearButton = new Button("Clear", _ -> form.getBinder().readBean(new Expense()));
+        var formColumn = new VerticalLayout(new H3("2. Expense"), form, clearButton);
         formColumn.addClassName("form-column");
         formColumn.setWidth(null);
 
@@ -60,11 +60,12 @@ public class FormFillerTab extends FlexLayout {
     }
 
     private void fill() {
-        Expense expense = chatClient.prompt()
+        var expense = chatClient.prompt()
                 .system(SYSTEM_PROMPT.formatted(LocalDate.now()))
                 .user(input.getValue())
                 .call()
                 .entity(Expense.class);
+
         form.getBinder().readBean(expense);
     }
 }
