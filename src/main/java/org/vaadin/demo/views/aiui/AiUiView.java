@@ -39,11 +39,11 @@ public class AiUiView extends VerticalLayout implements BeforeEnterObserver {
         addClassName("ai-ui-view");
         setSizeFull();
 
-        addTab(AiTab.ASSISTANT, new AssistantTab(llmProviders, this::select));
-        addTab(AiTab.RECEIPT, new ReceiptTab(llmProviders, expenseRepository));
+        addTab(AiTab.ASSISTANT, new AiFormFillerTab(llmProviders, this::select));
         addTab(AiTab.COMPLIANCE, new ComplianceTab(complianceService, expenseRepository));
-        addTab(AiTab.GRID, new AiGridTab(llmProviders, expenseDatabase));
-        addTab(AiTab.CHART, new AiChartTab(llmProviders, expenseDatabase));
+        addTab(AiTab.AIFORMFILLER, new ReceiptTab(llmProviders, expenseRepository));
+        addTab(AiTab.AIGRID, new AiGridTab(llmProviders, expenseDatabase));
+        addTab(AiTab.AIGRID, new AiChartTab(llmProviders, expenseDatabase));
 
         // Keep the URL in sync with the selected tab without a server round-trip navigation.
         tabSheet.addSelectedChangeListener(event -> tabFor(event.getSelectedTab()).ifPresent(tab ->

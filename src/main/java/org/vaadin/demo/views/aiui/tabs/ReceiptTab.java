@@ -224,6 +224,7 @@ public class ReceiptTab extends FlexLayout {
                 sampleButton("Taxi", "taxi-airport.png"));
         samples.setFlexWrap(FlexWrap.WRAP);
         samples.setAlignItems(Alignment.BASELINE);
+        samples.setFlexDirection(FlexDirection.COLUMN);
         samples.addClassName("prompt-suggestions");
         return new VerticalLayout(upload, samples);
     }

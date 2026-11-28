@@ -13,16 +13,16 @@ public enum AiTab {
 
     ASSISTANT("assistant", "Assistant",
             "Chat that explains which tab fits the user's request and can open it."),
-    RECEIPT("receipt", "Receipt → Form",
-            "Capture a new expense from a receipt photo or scan: upload it and the AI fills the "
-                    + "expense form, shows how confident it is and where on the receipt each value was found."),
     COMPLIANCE("compliance", "Compliance Check",
             "Write or improve the description (business purpose) of an expense; the AI checks it "
                     + "against the company expense policy and suggests a compliant wording."),
-    GRID("grid", "AI Grid",
+    AIFORMFILLER("ai-form-filler", "AI Form Filler *",
+            "Capture a new expense from a receipt photo or scan: upload it and the AI fills the "
+                    + "expense form, shows how confident it is and where on the receipt each value was found."),
+    AIGRID("ai-grid", "AI Grid *",
             "Ask questions about existing expenses and get the answer as a table, e.g. top "
                     + "expenses, totals per employee or per category, rejected claims."),
-    CHART("chart", "AI Chart",
+    AICHART("ai-chart", "AI Chart *",
             "Visualize expenses as a chart from a natural-language request, e.g. monthly totals, "
                     + "share per category, comparison of departments.");
 
