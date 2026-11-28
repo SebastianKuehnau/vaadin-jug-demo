@@ -10,6 +10,7 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.vaadin.demo.views.aiui.services.ComplianceService;
 import org.vaadin.demo.views.aiui.services.ExpenseDatabaseProvider;
 import org.vaadin.demo.views.aiui.services.LlmProviders;
@@ -35,15 +36,17 @@ public class AiUiView extends VerticalLayout implements BeforeEnterObserver {
     private final Map<AiTab, Tab> tabs = new EnumMap<>(AiTab.class);
 
     public AiUiView(LlmProviders llmProviders, ExpenseRepository expenseRepository,
-                    ComplianceService complianceService, ExpenseDatabaseProvider expenseDatabase) {
+                    ComplianceService complianceService, ExpenseDatabaseProvider expenseDatabase,
+                    OpenAiResponsesChatModel chatModel) {
         addClassName("ai-ui-view");
         setSizeFull();
 
-        addTab(AiTab.ASSISTANT, new AiFormFillerTab(llmProviders, this::select));
+        addTab(AiTab.NAVASSISTANT, new AssistantTab(llmProviders, this::select));
+        addTab(AiTab.FORMFILLER, new FormFillerTab(chatModel));
         addTab(AiTab.COMPLIANCE, new ComplianceTab(complianceService, expenseRepository));
         addTab(AiTab.AIFORMFILLER, new ReceiptTab(llmProviders, expenseRepository));
         addTab(AiTab.AIGRID, new AiGridTab(llmProviders, expenseDatabase));
-        addTab(AiTab.AIGRID, new AiChartTab(llmProviders, expenseDatabase));
+        addTab(AiTab.AICHART, new AiChartTab(llmProviders, expenseDatabase));
 
         // Keep the URL in sync with the selected tab without a server round-trip navigation.
         tabSheet.addSelectedChangeListener(event -> tabFor(event.getSelectedTab()).ifPresent(tab ->

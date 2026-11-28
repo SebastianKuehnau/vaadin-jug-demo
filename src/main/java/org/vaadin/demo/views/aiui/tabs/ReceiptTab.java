@@ -15,9 +15,6 @@ import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.datepicker.DatePicker;
-import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Image;
@@ -28,17 +25,10 @@ import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.BigDecimalField;
-import com.vaadin.flow.component.textfield.TextArea;
-import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
-import com.vaadin.flow.data.binder.BeanValidationBinder;
-import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.server.streams.UploadHandler;
 import org.vaadin.demo.views.aiui.services.LlmProviders;
 import org.vaadin.demo.data.Expense;
-import org.vaadin.demo.data.ExpenseCategory;
-import org.vaadin.demo.data.PaymentMethod;
 import org.vaadin.demo.repository.ExpenseRepository;
 
 import java.io.IOException;
@@ -85,18 +75,7 @@ public class ReceiptTab extends FlexLayout {
             """;
     private static final String FILL_PROMPT = "Fill in the expense form from the attached receipt.";
 
-    // Field names match the Expense properties, so Binder#bindInstanceFields binds them.
-    private final DatePicker expenseDate = new DatePicker("Date");
-    private final TextField merchant = new TextField("Merchant");
-    private final ComboBox<ExpenseCategory> category = new ComboBox<>("Category");
-    private final BigDecimalField amount = new BigDecimalField("Amount (gross)");
-    private final ComboBox<String> currency = new ComboBox<>("Currency");
-    private final BigDecimalField vatAmount = new BigDecimalField("VAT included");
-    private final ComboBox<PaymentMethod> paymentMethod = new ComboBox<>("Payment method");
-    private final TextField employee = new TextField("Employee");
-    private final TextArea description = new TextArea("Description / business purpose");
-
-    private final Binder<Expense> binder = new BeanValidationBinder<>(Expense.class);
+    private final ExpenseForm form = new ExpenseForm();
     private final FormAiController formController;
     private final AiOrchestrator orchestrator;
     private final ExpenseRepository expenseRepository;
@@ -107,8 +86,6 @@ public class ReceiptTab extends FlexLayout {
     private final Paragraph aiNote = new Paragraph();
     private final Button fillButton = new Button("Fill form from receipt");
 
-    /** Label shown for each field on its region box. */
-    private final Map<HasValue<?, ?>, String> fieldLabels = new LinkedHashMap<>();
     private final Map<HasValue<?, ?>, List<Div>> regionsByField = new HashMap<>();
     private AiAttachment receipt;
 
@@ -118,16 +95,15 @@ public class ReceiptTab extends FlexLayout {
         setFlexWrap(FlexWrap.WRAP);
         setSizeFull();
 
-        FormLayout form = createForm();
-        binder.bindInstanceFields(this);
-        binder.readBean(newExpense());
+        trackSourcesPerField();
+        form.getBinder().readBean(newExpense());
 
-        formController = new FormAiController(form, binder)
+        formController = new FormAiController(form, form.getBinder())
                 .setSourceTrackingEnabled(true)
                 .setFieldMarkerPopoverContentProvider(this::createSourcePopoverContent)
-                .describeField(amount, "Total amount actually paid, including VAT and tip.")
-                .describeField(vatAmount, "Sum of all VAT amounts contained in the total.")
-                .describeField(employee, "Name of the employee the expense belongs to, e.g. the hotel guest.");
+                .describeField(form.amount(), "Total amount actually paid, including VAT and tip.")
+                .describeField(form.vatAmount(), "Sum of all VAT amounts contained in the total.")
+                .describeField(form.employee(), "Name of the employee the expense belongs to, e.g. the hotel guest.");
         formController.addFieldValueChangeListener(this::showSourceRegions);
 
         orchestrator = AiOrchestrator.builder(llmProviders.create(), SYSTEM_PROMPT.formatted(LocalDate.now()))
@@ -166,28 +142,9 @@ public class ReceiptTab extends FlexLayout {
         add(receiptColumn, formColumn);
     }
 
-    private FormLayout createForm() {
-        category.setItems(ExpenseCategory.values());
-        category.setItemLabelGenerator(ExpenseCategory::getLabel);
-        paymentMethod.setItems(PaymentMethod.values());
-        paymentMethod.setItemLabelGenerator(PaymentMethod::getLabel);
-        currency.setItems("EUR", "CHF", "USD", "GBP", "CZK");
-        description.setMinRows(2);
-
-        fieldLabels.put(expenseDate, "Date");
-        fieldLabels.put(merchant, "Merchant");
-        fieldLabels.put(category, "Category");
-        fieldLabels.put(amount, "Amount");
-        fieldLabels.put(currency, "Currency");
-        fieldLabels.put(vatAmount, "VAT");
-        fieldLabels.put(paymentMethod, "Payment");
-        fieldLabels.put(employee, "Employee");
-        fieldLabels.put(description, "Purpose");
-
-        fieldLabels.forEach((field, label) -> {
+    private void trackSourcesPerField() {
+        form.fieldLabels().keySet().forEach(field -> {
             Component component = (Component) field;
-            // Stable ids keep the LLM's tool calls readable.
-            component.setId("receipt-" + label.toLowerCase(Locale.ROOT));
             // Focusing a field highlights where its value came from on the receipt.
             component.getElement().addEventListener("focusin", _ -> highlightRegions(field, true));
             component.getElement().addEventListener("focusout", _ -> highlightRegions(field, false));
@@ -198,15 +155,6 @@ public class ReceiptTab extends FlexLayout {
                 }
             });
         });
-
-        FormLayout form = new FormLayout(merchant, expenseDate, category, paymentMethod,
-                amount, currency, vatAmount, employee, description);
-        form.setColspan(merchant, 3);
-        form.setColspan(description, 3);
-        form.setAutoResponsive(true);
-        form.setExpandFields(true);
-        form.setAutoRows(true);
-        return form;
     }
 
     private Component createReceiptPicker() {
@@ -251,7 +199,7 @@ public class ReceiptTab extends FlexLayout {
                 : "data:" + attachment.mimeType() + ";base64," + Base64.getEncoder().encodeToString(attachment.data()));
         receiptPreview.setVisible(true);
         fillButton.setEnabled(true);
-        binder.readBean(newExpense());
+        form.getBinder().readBean(newExpense());
         clearRegions();
         fill();
     }
@@ -290,7 +238,7 @@ public class ReceiptTab extends FlexLayout {
 
     private void addRegions(HasValue<?, ?> field, ValueSource source) {
         String level = source.confidence() == null ? "unknown" : source.confidence().name().toLowerCase(Locale.ROOT);
-        String label = fieldLabels.getOrDefault(field, "Value");
+        String label = form.fieldLabels().getOrDefault(field, "Value");
         for (SourceExtract extract : source.extracts()) {
             if (!(extract.location() instanceof PageRegion region) || region.page() != 1) {
                 continue;
@@ -349,14 +297,14 @@ public class ReceiptTab extends FlexLayout {
 
     private void save() {
         Expense expense = newExpense();
-        if (binder.writeBeanIfValid(expense)) {
+        if (form.getBinder().writeBeanIfValid(expense)) {
             expense.setDepartment("Developer Relations");
             expenseRepository.save(expense);
             Notification.show("Expense saved — try asking for it in the AI Grid tab.", 4000,
                     Notification.Position.BOTTOM_END).addThemeVariants(NotificationVariant.SUCCESS);
             reset();
         } else {
-            binder.validate();
+            form.getBinder().validate();
         }
     }
 
@@ -366,7 +314,7 @@ public class ReceiptTab extends FlexLayout {
         fillButton.setEnabled(false);
         aiNote.setText("");
         clearRegions();
-        binder.readBean(newExpense());
+        form.getBinder().readBean(newExpense());
     }
 
     private static Expense newExpense() {

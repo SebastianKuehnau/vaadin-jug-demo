@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * Use case 1: a chat that explains which tab fits the user's request and navigates there.
  * The LLM gets two tools: one listing the tabs, one opening a tab.
  */
-public class AiFormFillerTab extends VerticalLayout {
+public class AssistantTab extends VerticalLayout {
 
     private static final String SYSTEM_PROMPT = """
             You are the assistant of the "AI-Driven UI" demo application. The application has \
@@ -36,7 +36,7 @@ public class AiFormFillerTab extends VerticalLayout {
     private final AiOrchestrator orchestrator;
     private UI ui;
 
-    public AiFormFillerTab(LlmProviders llmProviders, Consumer<AiTab> navigator) {
+    public AssistantTab(LlmProviders llmProviders, Consumer<AiTab> navigator) {
         setSizeFull();
         addClassName("assistant-tab");
 

@@ -13,6 +13,17 @@
   font-size: var(--aura-font-size-s);
 }
 
+/* Long example prompts wrap inside the column instead of overflowing it (buttons don't wrap by default). */
+.prompt-suggestions vaadin-button {
+  max-width: 100%;
+  height: auto;
+  text-align: start;
+}
+
+.prompt-suggestions vaadin-button::part(label) {
+  white-space: normal;
+}
+
 .ai-note {
   margin: 0;
   min-height: var(--aura-line-height-m);
@@ -25,6 +36,7 @@
 /* --- Receipt → Form ------------------------------------------------------------------- */
 
 .receipt-tab,
+.form-filler-tab,
 .compliance-tab {
   gap: var(--vaadin-gap-l);
   align-items: flex-start;

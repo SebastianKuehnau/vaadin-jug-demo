@@ -11,8 +11,11 @@ import java.util.Optional;
  */
 public enum AiTab {
 
-    ASSISTANT("assistant", "Assistant",
+    NAVASSISTANT("nav-assistant", "Navigation-Assistant",
             "Chat that explains which tab fits the user's request and can open it."),
+    FORMFILLER("form-filler", "Form Filler",
+            "Capture a new expense from free text (e.g. a pasted e-mail or a short description): "
+                    + "the AI fills the expense form from it."),
     COMPLIANCE("compliance", "Compliance Check",
             "Write or improve the description (business purpose) of an expense; the AI checks it "
                     + "against the company expense policy and suggests a compliant wording."),
