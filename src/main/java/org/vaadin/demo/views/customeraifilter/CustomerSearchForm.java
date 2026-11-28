@@ -28,7 +28,7 @@ class CustomerSearchForm extends FormLayout {
     private final TextField companyName = new TextField("Company name");
     private final TextField contactName = new TextField("Contact name");
     private final TextField email = new TextField("Email");
-    private final TextField city = new TextField("City");
+    private final MultiSelectComboBox<String> cities = new MultiSelectComboBox<>("City");
     private final MultiSelectComboBox<String> countries = new MultiSelectComboBox<>("Country");
     private final Select<ActiveStatus> active = new Select<>();
     private final MultiSelectComboBox<CreditRating> creditRatings = new MultiSelectComboBox<>("Credit rating");
@@ -53,9 +53,12 @@ class CustomerSearchForm extends FormLayout {
         }
     }
 
-    CustomerSearchForm(List<String> availableCountries, Consumer<CustomerFilter> onSearch) {
+    CustomerSearchForm(List<String> availableCities, List<String> availableCountries,
+                       Consumer<CustomerFilter> onSearch) {
         this.onSearch = onSearch;
 
+        cities.setItems(availableCities);
+        cities.setClearButtonVisible(true);
         countries.setItems(availableCountries);
         countries.setClearButtonVisible(true);
         active.setLabel("Status");
@@ -70,7 +73,7 @@ class CustomerSearchForm extends FormLayout {
         companyName.setId("filter-company-name");
         contactName.setId("filter-contact-name");
         email.setId("filter-email");
-        city.setId("filter-city");
+        cities.setId("filter-cities");
         countries.setId("filter-countries");
         active.setId("filter-status");
         creditRatings.setId("filter-credit-rating");
@@ -85,7 +88,7 @@ class CustomerSearchForm extends FormLayout {
                 new ResponsiveStep("0", 1),
                 new ResponsiveStep("500px", 2),
                 new ResponsiveStep("900px", 3));
-        add(companyName, contactName, email, city, countries, active, creditRatings,
+        add(companyName, contactName, email, cities, countries, active, creditRatings,
                 revenue, customerSince, lastOrder);
 
         Button search = new Button("Search", _ -> onSearch.accept(buildFilter()));
@@ -105,7 +108,7 @@ class CustomerSearchForm extends FormLayout {
                 companyName.getValue(),
                 contactName.getValue(),
                 email.getValue(),
-                city.getValue(),
+                cities.getValue(),
                 countries.getValue(),
                 active.getValue().toFilterValue(),
                 creditRatings.getValue(),
@@ -122,7 +125,7 @@ class CustomerSearchForm extends FormLayout {
         companyName.clear();
         contactName.clear();
         email.clear();
-        city.clear();
+        cities.clear();
         countries.clear();
         active.setValue(ActiveStatus.ANY);
         creditRatings.clear();

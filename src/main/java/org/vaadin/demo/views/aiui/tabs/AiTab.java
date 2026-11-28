@@ -26,18 +26,18 @@ public enum AiTab {
             "Visualize expenses as a chart from a natural-language request, e.g. monthly totals, "
                     + "share per category, comparison of departments.");
 
-    private final String id;
+    private final String route;
     private final String title;
     private final String description;
 
-    AiTab(String id, String title, String description) {
-        this.id = id;
+    AiTab(String route, String title, String description) {
+        this.route = route;
         this.title = title;
         this.description = description;
     }
 
     public String id() {
-        return id;
+        return route;
     }
 
     public String title() {
@@ -49,6 +49,6 @@ public enum AiTab {
     }
 
     public static Optional<AiTab> fromId(String id) {
-        return Arrays.stream(values()).filter(tab -> tab.id.equalsIgnoreCase(id)).findFirst();
+        return Arrays.stream(values()).filter(tab -> tab.route.equalsIgnoreCase(id)).findFirst();
     }
 }

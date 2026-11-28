@@ -30,8 +30,8 @@ public final class CustomerSpecifications {
             if (hasText(f.email())) {
                 and.add(contains(cb, root.get("email"), f.email()));
             }
-            if (hasText(f.city())) {
-                and.add(contains(cb, address.get("city"), f.city()));
+            if (f.cities() != null && !f.cities().isEmpty()) {
+                and.add(address.get("city").in(f.cities()));
             }
             if (f.countries() != null && !f.countries().isEmpty()) {
                 and.add(address.get("country").in(f.countries()));

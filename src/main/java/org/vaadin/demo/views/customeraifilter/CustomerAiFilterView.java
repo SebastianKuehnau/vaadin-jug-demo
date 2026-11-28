@@ -47,7 +47,8 @@ public class CustomerAiFilterView extends VerticalLayout {
             every other field untouched), then click the Search button to run it.
 
             Map the request to the form sensibly:
-            - company / contact / email / city: the matching text fields;
+            - company / contact / email: the matching text fields;
+            - city: the City multi-select (select every city the user names);
             - country: the Country multi-select;
             - active vs. inactive: the Status field;
             - credit standing: the Credit rating field (Creditworthy = good, Limited = medium, \
@@ -59,8 +60,14 @@ public class CustomerAiFilterView extends VerticalLayout {
             Do not invent constraints the user did not ask for. Request: "%s"
             """;
 
-    private final String prompt1 = "from berlin";
-    private final String prompt2 = "aus München und Berlin";
+
+    private final List<String> examplePrompts = List.of(
+            "from berlin",
+            "from Berlin and Hamburg",
+            "aus München und Köln",
+            "solvente Kunden aus Berlin",
+            "ordered last month"
+    );
 
 
     private final Grid<Customer> grid = new Grid<>(Customer.class, false);
@@ -71,7 +78,7 @@ public class CustomerAiFilterView extends VerticalLayout {
         this.customerRepository = customerRepository;
         setSizeFull();
 
-        CustomerSearchForm searchForm = new CustomerSearchForm(distinctCountries(), this::applyFilter);
+        CustomerSearchForm searchForm = new CustomerSearchForm(distinctCities(), distinctCountries(), this::applyFilter);
 
         aiBar = new AiGoalBar(assistant, "Search", AI_GOAL);
         aiBar.setPlaceholder("Describe your search, e.g. \"active German customers with good credit "
@@ -102,15 +109,28 @@ public class CustomerAiFilterView extends VerticalLayout {
         grid.setItems(customerRepository.findAll());
         grid.setSizeFull();
 
-        var prompt = new Button(prompt1, event -> aiBar.getPromptField().setValue(prompt1));
-        prompt.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.SMALL);
-        add(prompt);
+        examplePrompts.forEach(p -> {
+            var promptButton = new Button(p, event -> {
+                searchForm.reset();
+                aiBar.getPromptField().setValue(p);
+            });
+            promptButton.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.SMALL);
+            add(promptButton);
+        });
 
-        add(prompt, aiBar, searchForm, grid);
+        add(aiBar, searchForm, grid);
     }
 
     private void applyFilter(CustomerFilter filter) {
         grid.setItems(customerRepository.findAll(CustomerSpecifications.matching(filter)));
+    }
+
+    private List<String> distinctCities() {
+        return customerRepository.findAll().stream()
+                .map(customer -> customer.getAddress().getCity())
+                .distinct()
+                .sorted()
+                .toList();
     }
 
     private List<String> distinctCountries() {

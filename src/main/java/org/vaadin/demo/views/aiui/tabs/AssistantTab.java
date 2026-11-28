@@ -59,7 +59,6 @@ public class AssistantTab extends VerticalLayout {
 
         add(new PromptSuggestions(orchestrator::prompt,
                         "I need to submit my hotel bill from Vienna",
-                        "Which of our customers in Germany have a bad credit rating?",
                         "How much did we spend on travel per month?",
                         "Is \"Dinner\" a good enough description for my expense?"),
                 messageList, messageInput);

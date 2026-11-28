@@ -1,5 +1,7 @@
+/* No padding here: Aura pads the drawer scroller via --vaadin-scroller-padding-*, and the
+   scroller's overflow indicators use those variables to span its full width. An own padding
+   that differs from them makes the indicators stick out -> horizontal scrollbar. */
 vaadin-scroller[slot="drawer"] {
-  padding: var(--vaadin-padding-s);
   width: 280px;
 }
 

@@ -67,7 +67,7 @@ import java.util.Map;
 public class ReceiptTab extends FlexLayout {
 
     private static final String DEMO_RECEIPTS = "/META-INF/resources/demo-receipts/";
-    private static final String DEFAULT_EMPLOYEE = "Sebastian Kühnau";
+    private static final String DEFAULT_EMPLOYEE = "Me";
 
     private static final String SYSTEM_PROMPT = """
             You capture expense claims from receipts. Fill in the expense form using the \

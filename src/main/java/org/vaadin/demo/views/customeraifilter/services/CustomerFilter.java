@@ -15,7 +15,7 @@ public record CustomerFilter(
         String companyName,
         String contactName,
         String email,
-        String city,
+        Set<String> cities,
         Set<String> countries,
         Boolean active,
         Set<CreditRating> creditRatings,
@@ -28,7 +28,7 @@ public record CustomerFilter(
 
     /** An empty filter that matches every customer. */
     public static CustomerFilter empty() {
-        return new CustomerFilter(null, null, null, null, Set.of(), null, Set.of(),
+        return new CustomerFilter(null, null, null, Set.of(), Set.of(), null, Set.of(),
                 null, null, null, null, null, null);
     }
 }
