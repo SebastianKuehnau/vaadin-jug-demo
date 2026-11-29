@@ -23,7 +23,7 @@ import java.util.function.Consumer;
  * {@link CustomerFilter}. The draiv agent fills in exactly these fields and presses Search, so a
  * natural-language query ends up as visible, editable criteria.
  */
-class CustomerSearchForm extends FormLayout {
+public class CustomerSearchForm extends FormLayout {
 
     private final TextField companyName = new TextField("Company name");
     private final TextField contactName = new TextField("Contact name");
@@ -53,7 +53,7 @@ class CustomerSearchForm extends FormLayout {
         }
     }
 
-    CustomerSearchForm(List<String> availableCities, List<String> availableCountries,
+    public CustomerSearchForm(List<String> availableCities, List<String> availableCountries,
                        Consumer<CustomerFilter> onSearch) {
         this.onSearch = onSearch;
 
