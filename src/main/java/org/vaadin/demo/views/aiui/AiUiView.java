@@ -18,12 +18,12 @@ import org.vaadin.demo.repository.ExpenseRepository;
 import org.vaadin.demo.views.aiui.tabs.*;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
  * Showcase: using AI to operate the UI. One tab per use case; the selected tab is part of the URL
- * ({@code /ai-ui/receipt}), so the assistant in the first tab can navigate between them and every
+ * ({@code /ai-ui/ai-chart}), so the assistant in the first tab can navigate between them and every
  * tab can be deep-linked during the talk.
  */
 @Route("ai-ui/:tab?")
@@ -33,7 +33,7 @@ import java.util.Map;
 public class AiUiView extends VerticalLayout implements BeforeEnterObserver {
 
     private final TabSheet tabSheet = new TabSheet();
-    private final Map<AiTab, Tab> tabs = new EnumMap<>(AiTab.class);
+    private final Map<String, Tab> tabs = new HashMap<>();
 
     public AiUiView(LlmProviders llmProviders, ExpenseRepository expenseRepository,
                     ComplianceService complianceService, ExpenseDatabaseProvider expenseDatabase,
@@ -41,36 +41,30 @@ public class AiUiView extends VerticalLayout implements BeforeEnterObserver {
         addClassName("ai-ui-view");
         setSizeFull();
 
-        addTab(AiTab.NAVASSISTANT, new AssistantTab(llmProviders, this::select));
-        addTab(AiTab.FORMFILLER, new FormFillerTab(chatModel));
-        addTab(AiTab.COMPLIANCE, new ComplianceTab(complianceService, expenseRepository));
-        addTab(AiTab.AIFORMFILLER, new ReceiptTab(llmProviders, expenseRepository));
-        addTab(AiTab.AIGRID, new AiGridTab(llmProviders, expenseDatabase));
-        addTab(AiTab.AICHART, new AiChartTab(llmProviders, expenseDatabase));
+        addTab("nav-assistant", "Navigation-Assistant", new NavAssistantTab(chatModel));
+        addTab("form-filler", "Form Filler", new FormFillerTab(chatModel));
+        addTab("compliance", "Compliance Check", new ComplianceTab(complianceService, expenseRepository));
+        addTab("ai-form-filler", "AI Form Filler *", new ReceiptTab(llmProviders, expenseRepository));
+        addTab("ai-grid", "AI Grid *", new AiGridTab(llmProviders, expenseDatabase));
+        addTab("ai-chart", "AI Chart *", new AiChartTab(llmProviders, expenseDatabase));
 
         // Keep the URL in sync with the selected tab without a server round-trip navigation.
-        tabSheet.addSelectedChangeListener(event -> tabFor(event.getSelectedTab()).ifPresent(tab ->
-                getUI().ifPresent(ui -> ui.getPage().getHistory().replaceState(null, "ai-ui/" + tab.id()))));
+        tabSheet.addSelectedChangeListener(event -> event.getSelectedTab().getId().ifPresent(id ->
+                getUI().ifPresent(ui -> ui.getPage().getHistory().replaceState(null, "ai-ui/" + id))));
 
         tabSheet.setSizeFull();
         add(tabSheet);
     }
 
-    private void addTab(AiTab aiTab, Component content) {
-        tabs.put(aiTab, tabSheet.add(aiTab.title(), content));
-    }
-
-    /** Selects the given tab; must be called with the UI lock held. */
-    public void select(AiTab tab) {
-        tabSheet.setSelectedTab(tabs.get(tab));
-    }
-
-    private java.util.Optional<AiTab> tabFor(Tab tab) {
-        return tabs.entrySet().stream().filter(e -> e.getValue().equals(tab)).map(Map.Entry::getKey).findFirst();
+    private void addTab(String id, String title, Component content) {
+        Tab tab = new Tab(title);
+        // The id is the URL segment (/ai-ui/<id>); set it before adding, TabSheet links the content by it.
+        tab.setId(id);
+        tabs.put(id, tabSheet.add(tab, content));
     }
 
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
-        event.getRouteParameters().get("tab").flatMap(AiTab::fromId).ifPresent(this::select);
+        event.getRouteParameters().get("tab").map(tabs::get).ifPresent(tabSheet::setSelectedTab);
     }
 }

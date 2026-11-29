@@ -1,0 +1,130 @@
+package org.vaadin.demo.views.aiui.tabs;
+
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.messages.MessageInput;
+import com.vaadin.flow.component.messages.MessageList;
+import com.vaadin.flow.component.messages.MessageListItem;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+
+/**
+ * Navigation assistant with plain Vaadin and Spring AI (no commercial AI components): a chat that
+ * recommends the view or tab that fits the user's request and navigates there through a tool.
+ */
+public class NavAssistantTab extends VerticalLayout {
+
+    /** Every place the assistant can navigate to: route → what the user can do there. */
+    private static final Map<String, String> DESTINATIONS = new LinkedHashMap<>();
+
+    static {
+        DESTINATIONS.put("customer-list", "Customer List — all customers in a grid with a simple text filter.");
+        DESTINATIONS.put("customer-ai-filter", "Customer List with AI Filter — find customers by describing "
+                + "them, e.g. by city, country, credit rating, revenue or last order.");
+        DESTINATIONS.put("ai-ui/nav-assistant", "Navigation-Assistant — chat that explains which tab or view "
+                + "fits the user's request and can open it.");
+        DESTINATIONS.put("ai-ui/form-filler", "Form Filler — capture a new expense from free text (e.g. a pasted "
+                + "e-mail or a short description): the AI fills the expense form from it.");
+        DESTINATIONS.put("ai-ui/compliance", "Compliance Check — write or improve the description (business "
+                + "purpose) of an expense; the AI checks it against the company expense policy and suggests a "
+                + "compliant wording.");
+        DESTINATIONS.put("ai-ui/ai-form-filler", "AI Form Filler — capture a new expense from a receipt photo or "
+                + "scan: upload it and the AI fills the expense form, shows how confident it is and where on the "
+                + "receipt each value was found.");
+        DESTINATIONS.put("ai-ui/ai-grid", "AI Grid — ask questions about existing expenses and get the answer as "
+                + "a table, e.g. top expenses, totals per employee or per category, rejected claims.");
+        DESTINATIONS.put("ai-ui/ai-chart", "AI Chart — visualize expenses as a chart from a natural-language "
+                + "request, e.g. monthly totals, share per category, comparison of departments.");
+    }
+
+    private static final String SYSTEM_PROMPT = """
+            You are the assistant of a demo application. Help the user find the right place for \
+            what they want to do: recommend the best fitting destination, briefly explain why and \
+            what they can do there. Ask before you navigate — unless the user explicitly asks you \
+            to go there, or confirms. Then call navigateTo.
+            Answer in the user's language, short and friendly. Use markdown sparingly.
+
+            Destinations (route: description):
+            %s
+            """;
+
+    private final MessageList messageList = new MessageList();
+    private final ChatClient chatClient;
+    /** The conversation so far, sent with every request so that "yes, go there" works. */
+    private final List<Message> history = new ArrayList<>();
+
+    public NavAssistantTab(OpenAiResponsesChatModel chatModel) {
+        setSizeFull();
+        addClassName("assistant-tab");
+
+        String destinations = DESTINATIONS.entrySet().stream()
+                .map(entry -> "- " + entry.getKey() + ": " + entry.getValue())
+                .collect(Collectors.joining("\n"));
+        chatClient = ChatClient.builder(chatModel)
+                .defaultSystem(SYSTEM_PROMPT.formatted(destinations))
+                .defaultTools(new NavigationTools())
+                .build();
+
+        messageList.setMarkdown(true);
+        messageList.setSizeFull();
+        addMessage("Assistant", "Hi! Tell me what you want to do — e.g. *\"I have a taxi receipt to "
+                + "submit\"* — and I'll show you the right place.");
+
+        MessageInput messageInput = new MessageInput(event -> send(event.getValue()));
+        messageInput.setWidthFull();
+
+        add(new PromptSuggestions(this::send,
+                        "I need to submit my hotel bill from Vienna",
+                        "Show me customers from Berlin",
+                        "How much did we spend on travel per month?",
+                        "Is \"Dinner\" a good enough description for my expense?"),
+                messageList, messageInput);
+    }
+
+    private void send(String text) {
+        addMessage("You", text);
+        UI ui = UI.getCurrent();
+        List<Message> previousMessages = List.copyOf(history);
+        // The LLM call (including tool calls) runs off the UI thread; @Push brings the answer back.
+        CompletableFuture.supplyAsync(() -> chatClient.prompt().messages(previousMessages).user(text).call().content())
+                .whenComplete((answer, error) -> ui.access(() -> {
+                    if (error != null) {
+                        addMessage("Assistant", "AI request failed: " + error.getMessage());
+                        return;
+                    }
+                    history.add(new UserMessage(text));
+                    history.add(new AssistantMessage(answer));
+                    addMessage("Assistant", answer);
+                }));
+    }
+
+    private void addMessage(String user, String text) {
+        messageList.addItem(new MessageListItem(text, Instant.now(), user));
+    }
+
+    /** The tool the LLM can call. Runs off the UI thread, so it navigates via {@link UI#access}. */
+    public class NavigationTools {
+
+        @Tool(description = "Navigates the user to one of the destinations.")
+        public String navigateTo(@ToolParam(description = "The route of the destination") String route) {
+            if (!DESTINATIONS.containsKey(route)) {
+                return "Unknown route '" + route + "'. Use one of: " + String.join(", ", DESTINATIONS.keySet());
+            }
+            getUI().ifPresent(ui -> ui.access(() -> ui.navigate(route)));
+            return "Navigated to " + route + ".";
+        }
+    }
+}
