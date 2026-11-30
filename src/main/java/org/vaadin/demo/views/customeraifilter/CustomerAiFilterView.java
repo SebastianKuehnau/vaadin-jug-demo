@@ -35,7 +35,7 @@ import java.util.Optional;
  */
 @Route("customer-ai-filter")
 @PageTitle("Customer List with AI Filter")
-@Menu(order = 2, icon = LineAwesomeIconUrl.FILTER_SOLID)
+@Menu(order = 5, icon = LineAwesomeIconUrl.FILTER_SOLID)
 public class CustomerAiFilterView extends VerticalLayout {
 
     private static final NumberFormat REVENUE_FORMAT = NumberFormat.getNumberInstance(Locale.GERMANY);

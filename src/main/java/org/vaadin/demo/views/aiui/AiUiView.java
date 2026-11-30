@@ -42,8 +42,8 @@ public class AiUiView extends VerticalLayout implements BeforeEnterObserver {
         setSizeFull();
 
         addTab("nav-assistant", "Navigation-Assistant", new NavAssistantTab(chatModel));
-        addTab("form-filler", "Form Filler", new FormFillerTab(chatModel));
         addTab("compliance", "Compliance Check", new ComplianceTab(complianceService, expenseRepository));
+        addTab("form-filler", "Form Filler", new FormFillerTab(chatModel));
         addTab("ai-form-filler", "AI Form Filler *", new ReceiptTab(llmProviders, expenseRepository));
         addTab("ai-grid", "AI Grid *", new AiGridTab(llmProviders, expenseDatabase));
         addTab("ai-chart", "AI Chart *", new AiChartTab(llmProviders, expenseDatabase));
