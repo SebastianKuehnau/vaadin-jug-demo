@@ -1,0 +1,98 @@
+/* Thank you view (org.vaadin.demo.views.thankyou) — the closing slide of the talk, rebuilt in CSS.
+   Fixed slide colors on purpose (black slide, also in light mode). */
+
+.thank-you-view {
+  --slide-link: #008fff;
+
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem clamp(1rem, 6vw, 6rem);
+  background: black;
+  color: white;
+  font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
+}
+
+.thank-you-view .text {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.thank-you-view .questions {
+  width: fit-content;
+  background: linear-gradient(90deg, #0072ff, #00fffd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.thank-you-view h1 {
+  max-width: 10em;
+  margin: 2.5rem 0 2rem;
+  color: white;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.thank-you-view .footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2rem clamp(2rem, 8vw, 7rem);
+}
+
+.thank-you-view .links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.thank-you-view .contact {
+  color: var(--slide-link);
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.thank-you-view .contact > span {
+  display: block;
+}
+
+.thank-you-view .qr-code {
+  display: block;
+  width: clamp(8rem, 15vw, 14rem);
+  padding: 1.1rem;
+  border-radius: 1.5rem;
+  background: white;
+  line-height: 0;
+}
+
+.thank-you-view .qr-code img {
+  width: 100%;
+  height: auto;
+}
+
+.thank-you-view .deer {
+  flex: 0 1 36rem;
+  min-width: 0;
+  max-height: calc(100vh - 10rem);
+  object-fit: contain;
+}
+
+/* Narrow screens: the deer goes below the text. */
+@media (max-width: 900px) {
+  .thank-you-view {
+    flex-wrap: wrap;
+  }
+}
