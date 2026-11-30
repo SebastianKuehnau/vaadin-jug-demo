@@ -19,7 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The expense form of the Form Filler and AI Form Filler views, bound to {@link Expense}.
+ * The expense form of the Form Filler, AI Form Filler and Compliance Check views, bound to {@link Expense}.
  * Load and save through {@link #getBinder()}.
  */
 public class ExpenseForm extends FormLayout {
@@ -70,6 +70,14 @@ public class ExpenseForm extends FormLayout {
         return binder;
     }
 
+    public DatePicker expenseDate() {
+        return expenseDate;
+    }
+
+    public ComboBox<ExpenseCategory> category() {
+        return category;
+    }
+
     public BigDecimalField amount() {
         return amount;
     }
@@ -80,6 +88,10 @@ public class ExpenseForm extends FormLayout {
 
     public TextField employee() {
         return employee;
+    }
+
+    public TextArea description() {
+        return description;
     }
 
     public Map<HasValue<?, ?>, String> fieldLabels() {

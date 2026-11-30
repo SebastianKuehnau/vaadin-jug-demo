@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.services;
+package org.vaadin.demo.views.aiui.compliance.services;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
@@ -19,12 +19,12 @@ public class ComplianceService {
     private static final String SYSTEM_PROMPT = """
             You are the expense compliance checker of a software company.
             Check the expense description against the policy rules below. Use the expense \
-            context (category, amount, nights) to evaluate rules like the hotel limit.
+            context (category, amount, date) where a rule depends on it.
+            Read the description like a sensible reviewer: accept facts that are clearly implied \
+            (e.g. the number of participants from the listed names); report a violation only if \
+            the information is really missing.
             Report one violation per broken rule, with the rule id and a short, friendly \
-            explanation addressed to the employee, written in the language of the description.
-            If there are violations, suggest an improved description that keeps all facts the \
-            employee gave, does not invent facts, and marks missing information as \
-            [placeholder]. If the description is compliant, return an empty suggestion.
+            explanation addressed to the employee. Always answer in English.
 
             Policy rules:
             %s
@@ -42,12 +42,11 @@ public class ComplianceService {
     }
 
     public ComplianceResult check(String description, ExpenseCategory category, BigDecimal amount,
-                                  LocalDate date, Integer nights) {
+                                  LocalDate date) {
         String context = """
                 Category: %s
                 Amount: %s EUR
                 Date: %s
-                Nights (hotel only): %s
 
                 Description:
                 %s
@@ -55,7 +54,6 @@ public class ComplianceService {
                 category == null ? "unknown" : category.getLabel(),
                 amount == null ? "unknown" : amount.toPlainString(),
                 date == null ? "unknown" : date,
-                nights == null ? "n/a" : nights,
                 description);
         return chatClient.prompt().user(context).call().entity(ComplianceResult.class);
     }
