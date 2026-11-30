@@ -39,16 +39,16 @@ public class AiGridView extends VerticalLayout {
         addClassName("ai-grid-view");
         setSizeFull();
 
-        Grid<AiDataRow> grid = new Grid<>();
+        var grid = new Grid<AiDataRow>();
         grid.setSizeFull();
         grid.setEmptyStateText("Ask for a table of expenses — the AI writes the query and builds the columns.");
 
-        Paragraph aiNote = new Paragraph();
+        var aiNote = new Paragraph();
         aiNote.addClassName("ai-note");
-        MessageInput messageInput = new MessageInput();
+        var messageInput = new MessageInput();
         messageInput.setWidthFull();
 
-        AiOrchestrator orchestrator = AiOrchestrator
+        var orchestrator = AiOrchestrator
                 .builder(llmProviders.create(), SYSTEM_PROMPT.formatted(LocalDate.now()))
                 .withInput(messageInput)
                 .withController(new GridAiController(grid, expenseDatabase))

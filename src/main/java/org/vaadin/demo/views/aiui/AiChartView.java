@@ -46,15 +46,15 @@ public class AiChartView extends VerticalLayout {
         addClassName("ai-chart-view");
         setSizeFull();
 
-        Chart chart = new Chart();
+        var chart = new Chart();
         chart.setSizeFull();
 
-        Paragraph aiNote = new Paragraph("Ask for a chart — the AI writes the queries and the chart configuration.");
+        var aiNote = new Paragraph("Ask for a chart — the AI writes the queries and the chart configuration.");
         aiNote.addClassName("ai-note");
-        MessageInput messageInput = new MessageInput();
+        var messageInput = new MessageInput();
         messageInput.setWidthFull();
 
-        AiOrchestrator orchestrator = AiOrchestrator
+        var orchestrator = AiOrchestrator
                 .builder(llmProviders.create(), SYSTEM_PROMPT.formatted(LocalDate.now()))
                 .withInput(messageInput)
                 .withController(new ChartAiController(chart, expenseDatabase))

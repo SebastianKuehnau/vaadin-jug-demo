@@ -35,7 +35,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     }
 
     private void addHeaderContent() {
-        DrawerToggle toggle = new DrawerToggle();
+        var toggle = new DrawerToggle();
         toggle.setAriaLabel("Menu toggle");
 
         viewTitle = new H1();
@@ -45,11 +45,11 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     }
 
     private void addDrawerContent() {
-        Span appName = new Span("Vaadin JUG Demo");
+        var appName = new Span("Vaadin JUG Demo");
         appName.getStyle().set("font-weight", "600").set("font-size", "var(--aura-font-size-l)");
-        Header header = new Header(appName);
+        var header = new Header(appName);
 
-        Scroller scroller = new Scroller(createNavigation());
+        var scroller = new Scroller(createNavigation());
 
         addToDrawer(header, scroller, createFooter());
     }
@@ -70,7 +70,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     }
 
     private Footer createFooter() {
-        Footer layout = new Footer();
+        var layout = new Footer();
 
         return layout;
     }

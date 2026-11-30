@@ -33,7 +33,7 @@ public class ComplianceService {
     private final ChatClient chatClient;
 
     public ComplianceService(OpenAiResponsesChatModel chatModel) {
-        String rules = ComplianceRule.RULES.stream()
+        var rules = ComplianceRule.RULES.stream()
                 .map(rule -> "- " + rule.id() + " (" + rule.title() + "): " + rule.text())
                 .collect(Collectors.joining("\n"));
         this.chatClient = ChatClient.builder(chatModel)

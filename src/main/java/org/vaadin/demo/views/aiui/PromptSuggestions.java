@@ -15,8 +15,8 @@ class PromptSuggestions extends FlexLayout {
         setFlexWrap(FlexWrap.WRAP);
         setAlignItems(Alignment.BASELINE);
         add(new Span("Try:"));
-        for (String prompt : prompts) {
-            Button button = new Button(prompt, _ -> onPrompt.accept(prompt));
+        for (var prompt : prompts) {
+            var button = new Button(prompt, _ -> onPrompt.accept(prompt));
             button.addThemeVariants(ButtonVariant.SMALL, ButtonVariant.TERTIARY);
             add(button);
         }

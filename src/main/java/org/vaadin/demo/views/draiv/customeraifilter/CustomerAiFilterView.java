@@ -75,7 +75,7 @@ public class CustomerAiFilterView extends VerticalLayout {
         this.customerRepository = customerRepository;
         setSizeFull();
 
-        CustomerSearchForm searchForm = new CustomerSearchForm(distinctCities(), distinctCountries(), this::applyFilter);
+        var searchForm = new CustomerSearchForm(distinctCities(), distinctCountries(), this::applyFilter);
 
         aiBar = new AiGoalBar(assistant, "Search", AI_GOAL);
         aiBar.setPlaceholder("Describe your search, e.g. \"active German customers with good credit "
@@ -139,7 +139,7 @@ public class CustomerAiFilterView extends VerticalLayout {
     }
 
     private static Badge creditBadge(Customer customer) {
-        Badge badge = new Badge(customer.getCreditRating().getLabel());
+        var badge = new Badge(customer.getCreditRating().getLabel());
         badge.addThemeVariants(switch (customer.getCreditRating()) {
             case GOOD -> BadgeVariant.SUCCESS;
             case MEDIUM -> BadgeVariant.WARNING;

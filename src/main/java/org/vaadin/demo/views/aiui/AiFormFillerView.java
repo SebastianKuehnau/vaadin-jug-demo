@@ -42,7 +42,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -119,7 +118,7 @@ public class AiFormFillerView extends FlexLayout {
                 .withRequestListener(_ -> aiNote.setText("AI is reading the receipt…"))
                 .withResponseListener(event -> {
                     // Runs on the LLM client's thread.
-                    String text = event.getError().map(error -> "AI request failed: " + error.getMessage())
+                    var text = event.getError().map(error -> "AI request failed: " + error.getMessage())
                             .orElse(event.getResponse());
                     getUI().ifPresent(ui -> ui.access(() -> aiNote.setText(text)));
                 })
@@ -130,11 +129,11 @@ public class AiFormFillerView extends FlexLayout {
         fillButton.setEnabled(false);
         fillButton.addClickListener(_ -> fill());
 
-        Button save = new Button("Save expense", _ -> save());
-        Button reset = new Button("Reset", _ -> reset());
+        var save = new Button("Save expense", _ -> save());
+        var reset = new Button("Reset", _ -> reset());
         aiNote.addClassName("ai-note");
 
-        VerticalLayout receiptColumn = new VerticalLayout(new H3("1. Receipt"), createReceiptPicker(), receiptPreview);
+        var receiptColumn = new VerticalLayout(new H3("1. Receipt"), createReceiptPicker(), receiptPreview);
         receiptColumn.addClassName("receipt-column");
         // VerticalLayout defaults to 100% width; let the flex basis in ai-ui.css decide instead.
         receiptColumn.setWidth(null);
@@ -143,7 +142,7 @@ public class AiFormFillerView extends FlexLayout {
         receiptImage.setAlt("Receipt");
         receiptPreview.setVisible(false);
 
-        VerticalLayout formColumn = new VerticalLayout(new H3("2. Expense"), form,
+        var formColumn = new VerticalLayout(new H3("2. Expense"), form,
                 new HorizontalLayout(fillButton, save, reset), aiNote);
         formColumn.addClassName("form-column");
         formColumn.setWidth(null);
@@ -152,7 +151,7 @@ public class AiFormFillerView extends FlexLayout {
 
     private void trackSourcesPerField() {
         form.fieldLabels().keySet().forEach(field -> {
-            Component component = (Component) field;
+            var component = (Component) field;
             // Focusing a field highlights where its value came from on the receipt.
             component.getElement().addEventListener("focusin", _ -> highlightRegions(field, true));
             component.getElement().addEventListener("focusout", _ -> highlightRegions(field, false));
@@ -166,7 +165,7 @@ public class AiFormFillerView extends FlexLayout {
     }
 
     private Component createReceiptPicker() {
-        Upload upload = new Upload(UploadHandler.inMemory((metadata, data) ->
+        var upload = new Upload(UploadHandler.inMemory((metadata, data) ->
                 getUI().ifPresent(ui -> ui.access(() ->
                         useReceipt(new AiAttachment(metadata.fileName(), metadata.contentType(), data), null)))));
         upload.setAcceptedMimeTypes("image/png", "image/jpeg", "image/webp");
@@ -174,7 +173,7 @@ public class AiFormFillerView extends FlexLayout {
         upload.setMaxFileSize(10 * 1024 * 1024);
         upload.setWidthFull();
 
-        FlexLayout samples = new FlexLayout(new Span("…or use a sample:"),
+        var samples = new FlexLayout(new Span("…or use a sample:"),
                 sampleButton("Hotel Vienna", "hotel-vienna.png"),
                 sampleButton("Restaurant", "restaurant-dinner.png"),
                 sampleButton("Taxi", "taxi-airport.png"));
@@ -186,7 +185,7 @@ public class AiFormFillerView extends FlexLayout {
     }
 
     private Button sampleButton(String label, String file) {
-        Button button = new Button(label, _ -> useReceipt(
+        var button = new Button(label, _ -> useReceipt(
                 new AiAttachment(file, "image/png", readSample(file)), "demo-receipts/" + file));
         button.addThemeVariants(ButtonVariant.SMALL, ButtonVariant.TERTIARY);
         return button;
@@ -228,7 +227,7 @@ public class AiFormFillerView extends FlexLayout {
     /** Content of the AI field marker's popover: confidence plus the snippet read on the receipt. */
     private Component createSourcePopoverContent(FieldValueChangeEvent change) {
         return change.getFieldSource().map(source -> {
-            Div content = new Div(confidenceBadge(source.confidence()));
+            var content = new Div(confidenceBadge(source.confidence()));
             content.addClassName("source-popover");
             source.extracts().stream()
                     .map(SourceExtract::text)
@@ -239,19 +238,19 @@ public class AiFormFillerView extends FlexLayout {
     }
 
     private void showSourceRegions(FieldValueChangeEvent change) {
-        HasValue<?, ?> field = change.getField();
+        var field = change.getField();
         removeRegions(field);
         change.getFieldSource().ifPresent(source -> addRegions(field, source));
     }
 
     private void addRegions(HasValue<?, ?> field, ValueSource source) {
-        String level = source.confidence() == null ? "unknown" : source.confidence().name().toLowerCase(Locale.ROOT);
-        String label = form.fieldLabels().getOrDefault(field, "Value");
-        for (SourceExtract extract : source.extracts()) {
+        var level = source.confidence() == null ? "unknown" : source.confidence().name().toLowerCase(Locale.ROOT);
+        var label = form.fieldLabels().getOrDefault(field, "Value");
+        for (var extract : source.extracts()) {
             if (!(extract.location() instanceof PageRegion region) || region.page() != 1) {
                 continue;
             }
-            Div box = new Div(new Span(label));
+            var box = new Div(new Span(label));
             box.addClassNames("receipt-region", "receipt-region--" + level);
             // Position is data from the model: fractions (0..1) of the image size.
             box.getStyle()
@@ -273,7 +272,7 @@ public class AiFormFillerView extends FlexLayout {
     }
 
     private void removeRegions(HasValue<?, ?> field) {
-        List<Div> boxes = regionsByField.remove(field);
+        var boxes = regionsByField.remove(field);
         if (boxes != null) {
             boxes.forEach(regionOverlay::remove);
         }
@@ -292,7 +291,7 @@ public class AiFormFillerView extends FlexLayout {
         if (level == null) {
             return new Badge("Confidence: not rated");
         }
-        Badge badge = new Badge("Confidence: " + level.name().toLowerCase(Locale.ROOT));
+        var badge = new Badge("Confidence: " + level.name().toLowerCase(Locale.ROOT));
         badge.addThemeVariants(switch (level) {
             case HIGH -> BadgeVariant.SUCCESS;
             case MEDIUM -> BadgeVariant.WARNING;
@@ -304,7 +303,7 @@ public class AiFormFillerView extends FlexLayout {
     // --- Save / reset ------------------------------------------------------------------------
 
     private void save() {
-        Expense expense = newExpense();
+        var expense = newExpense();
         if (form.getBinder().writeBeanIfValid(expense)) {
             expense.setDepartment("Developer Relations");
             expenseRepository.save(expense);
@@ -326,7 +325,7 @@ public class AiFormFillerView extends FlexLayout {
     }
 
     private static Expense newExpense() {
-        Expense expense = new Expense();
+        var expense = new Expense();
         expense.setEmployee(DEFAULT_EMPLOYEE);
         expense.setCurrency("EUR");
         return expense;

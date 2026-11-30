@@ -21,12 +21,12 @@ public class PolicyCard extends Card {
         setTitle("Expense policy");
         setSubtitle("The AI checks the description against these rules");
         addClassName("policy-card");
-        for (ComplianceRule rule : ComplianceRule.RULES) {
-            Badge badge = new Badge("not checked");
+        for (var rule : ComplianceRule.RULES) {
+            var badge = new Badge("not checked");
             ruleBadges.put(rule.id(), badge);
-            Div title = new Div(new Span(rule.title()), badge);
+            var title = new Div(new Span(rule.title()), badge);
             title.addClassName("policy-rule__title");
-            Div ruleItem = new Div(title, new Paragraph(rule.text()));
+            var ruleItem = new Div(title, new Paragraph(rule.text()));
             ruleItem.addClassName("policy-rule");
             add(ruleItem);
         }
@@ -35,7 +35,7 @@ public class PolicyCard extends Card {
     /** Marks the given rules as violated and all others as ok. */
     public void showViolations(Collection<String> violatedRuleIds) {
         ruleBadges.forEach((ruleId, badge) -> {
-            boolean violated = violatedRuleIds.contains(ruleId);
+            var violated = violatedRuleIds.contains(ruleId);
             badge.setText(violated ? "violated" : "ok");
             badge.removeThemeVariants(BadgeVariant.SUCCESS, BadgeVariant.ERROR);
             badge.addThemeVariants(violated ? BadgeVariant.ERROR : BadgeVariant.SUCCESS);

@@ -91,12 +91,12 @@ public class CustomerSearchForm extends FormLayout {
         add(companyName, contactName, email, cities, countries, active, creditRatings,
                 revenue, customerSince, lastOrder);
 
-        Button search = new Button("Search", _ -> onSearch.accept(buildFilter()));
+        var search = new Button("Search", _ -> onSearch.accept(buildFilter()));
         search.setId("search-button");
         search.addThemeVariants(ButtonVariant.PRIMARY);
         search.addClickShortcut(Key.ENTER);
-        Button reset = new Button("Reset", _ -> reset());
-        HorizontalLayout buttons = new HorizontalLayout(search, reset);
+        var reset = new Button("Reset", _ -> reset());
+        var buttons = new HorizontalLayout(search, reset);
         buttons.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
         buttons.setWidthFull();
         add(buttons);
@@ -173,7 +173,7 @@ public class CustomerSearchForm extends FormLayout {
 
     private static <F extends com.vaadin.flow.component.Component & com.vaadin.flow.component.HasSize>
     void layOut(HorizontalLayout pair, F from, F to) {
-        for (F field : List.of(from, to)) {
+        for (var field : List.of(from, to)) {
             field.setWidthFull();
             // Let the pair share the form column instead of overflowing into the next one.
             field.setMinWidth("0");

@@ -66,7 +66,7 @@ public class HelloAiDrivenUiView extends VerticalLayout {
                 .call().content());
 
         // 2. Answer as number
-        Integer number = chatClient.prompt()
+        var number = chatClient.prompt()
                 .system(SYSTEM_PROMPT)
                 .user(taskField.getValue())
                 .call()

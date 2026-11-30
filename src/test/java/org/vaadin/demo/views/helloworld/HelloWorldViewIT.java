@@ -20,7 +20,7 @@ public class HelloWorldViewIT extends AbstractIT {
     @BrowserTest
     public void clickingButtonTwiceShowsTwoNotifications() {
         Assertions.assertFalse($(NotificationElement.class).exists());
-        ButtonElement button = $(ButtonElement.class).waitForSingle();
+        var button = $(ButtonElement.class).waitForSingle();
         button.click();
         button.click();
         $(NotificationElement.class).waitForSingle();
@@ -29,27 +29,27 @@ public class HelloWorldViewIT extends AbstractIT {
 
     @BrowserTest
     public void testClickButtonShowsHelloAnonymousUserNotificationWhenUserNameIsEmpty() {
-        ButtonElement button = $(ButtonElement.class).waitForSingle();
+        var button = $(ButtonElement.class).waitForSingle();
         button.click();
-        NotificationElement notificationElement = $(NotificationElement.class).waitForSingle();
+        var notificationElement = $(NotificationElement.class).waitForSingle();
         Assertions.assertEquals("Hello", notificationElement.getText());
     }
 
     @BrowserTest
     public void testClickButtonShowsHelloUserNotificationWhenUserIsNotEmpty() {
-        TextFieldElement textField = $(TextFieldElement.class).waitForSingle();
+        var textField = $(TextFieldElement.class).waitForSingle();
         textField.setValue("Vaadiner");
         $(ButtonElement.class).waitForSingle().click();
-        NotificationElement notificationElement = $(NotificationElement.class).waitForSingle();
+        var notificationElement = $(NotificationElement.class).waitForSingle();
         Assertions.assertEquals("Hello Vaadiner", notificationElement.getText());
     }
 
     @BrowserTest
     public void testEnterShowsHelloUserNotificationWhenUserIsNotEmpty() {
-        TextFieldElement textField = $(TextFieldElement.class).waitForSingle();
+        var textField = $(TextFieldElement.class).waitForSingle();
         textField.setValue("Vaadiner");
         textField.sendKeys(Keys.ENTER);
-        NotificationElement notificationElement = $(NotificationElement.class).waitForSingle();
+        var notificationElement = $(NotificationElement.class).waitForSingle();
         Assertions.assertEquals("Hello Vaadiner", notificationElement.getText());
     }
 

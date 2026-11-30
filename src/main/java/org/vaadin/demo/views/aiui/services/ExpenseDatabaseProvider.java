@@ -10,7 +10,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
-import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -83,16 +82,16 @@ public class ExpenseDatabaseProvider implements QueryExecutor {
 
     @Override
     public List<Map<String, Object>> executeQuery(String query) {
-        String sql = stripTrailingSemicolons(query);
+        var sql = stripTrailingSemicolons(query);
         validate(sql);
         try {
             return jdbcTemplate.execute((ConnectionCallback<List<Map<String, Object>>>) connection -> {
-                boolean readOnly = connection.isReadOnly();
+                var readOnly = connection.isReadOnly();
                 connection.setReadOnly(true);
                 try (Statement statement = connection.createStatement();
-                     ResultSet resultSet = statement.executeQuery(sql)) {
-                    ColumnMapRowMapper mapper = new ColumnMapRowMapper();
-                    List<Map<String, Object>> rows = new ArrayList<>();
+                     var resultSet = statement.executeQuery(sql)) {
+                    var mapper = new ColumnMapRowMapper();
+                    var rows = new ArrayList<Map<String, Object>>();
                     while (resultSet.next()) {
                         rows.add(mapper.mapRow(resultSet, rows.size()));
                     }
@@ -111,7 +110,7 @@ public class ExpenseDatabaseProvider implements QueryExecutor {
     }
 
     private void validate(String sql) {
-        String normalized = sql.strip().toUpperCase(Locale.ROOT);
+        var normalized = sql.strip().toUpperCase(Locale.ROOT);
         if (!(normalized.startsWith("SELECT") || normalized.startsWith("WITH"))) {
             throw new ToolException("Only read-only SELECT queries are allowed.");
         }
@@ -120,8 +119,8 @@ public class ExpenseDatabaseProvider implements QueryExecutor {
         }
         // Deny-list every other table (and the catalog) as a whole word outside string literals.
         // A regex over FROM/JOIN would also reject EXTRACT(MONTH FROM EXPENSE_DATE) and the like.
-        String withoutLiterals = STRING_LITERAL.matcher(normalized).replaceAll("''");
-        for (String forbidden : forbiddenNames()) {
+        var withoutLiterals = STRING_LITERAL.matcher(normalized).replaceAll("''");
+        for (var forbidden : forbiddenNames()) {
             if (Pattern.compile("\\b" + Pattern.quote(forbidden) + "\\b").matcher(withoutLiterals).find()) {
                 throw new ToolException("Table " + forbidden + " is not available. Only EXPENSE can be queried.");
             }
@@ -131,7 +130,7 @@ public class ExpenseDatabaseProvider implements QueryExecutor {
     /** All table names in the database except EXPENSE, plus the system catalogs. */
     private Set<String> forbiddenNames() {
         if (forbiddenNames == null) {
-            Set<String> names = new HashSet<>(jdbcTemplate.queryForList(
+            var names = new HashSet<String>(jdbcTemplate.queryForList(
                     "SELECT UPPER(TABLE_NAME) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA'",
                     String.class));
             names.remove(ALLOWED_TABLE);

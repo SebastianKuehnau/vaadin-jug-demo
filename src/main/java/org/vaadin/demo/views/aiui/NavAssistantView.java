@@ -104,8 +104,8 @@ public class NavAssistantView extends VerticalLayout {
 
     private void send(String text) {
         addMessage("You", text);
-        UI ui = UI.getCurrent();
-        List<Message> previousMessages = List.copyOf(history);
+        var ui = UI.getCurrent();
+        var previousMessages = List.copyOf(history);
         // The LLM call (including tool calls) runs off the UI thread; @Push brings the answer back.
         CompletableFuture.supplyAsync(() -> chatClient.prompt().messages(previousMessages).user(text).call().content())
                 .whenComplete((answer, error) -> ui.access(() -> {

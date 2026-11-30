@@ -15,7 +15,7 @@ public abstract class AbstractIT extends BrowserTestBase {
      * @return the host name
      */
     private static String getDeploymentHostname() {
-        String hostname = System.getenv("HOSTNAME");
+        var hostname = System.getenv("HOSTNAME");
         if (hostname != null && !hostname.isEmpty()) {
             return hostname;
         }

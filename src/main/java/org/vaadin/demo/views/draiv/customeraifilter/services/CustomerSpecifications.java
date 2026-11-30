@@ -7,7 +7,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.vaadin.demo.data.Customer;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 /** Translates a {@link CustomerFilter} into a JPA {@link Specification}. */
@@ -18,8 +17,8 @@ public final class CustomerSpecifications {
 
     public static Specification<Customer> matching(CustomerFilter f) {
         return (root, query, cb) -> {
-            List<Predicate> and = new ArrayList<>();
-            Path<?> address = root.get("address");
+            var and = new ArrayList<Predicate>();
+            var address = root.get("address");
 
             if (hasText(f.companyName())) {
                 and.add(contains(cb, root.get("companyName"), f.companyName()));
