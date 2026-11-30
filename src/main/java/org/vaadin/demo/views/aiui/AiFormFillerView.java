@@ -58,7 +58,7 @@ import java.util.Map;
  *     <li>the receipt preview gets a highlighted box per value; focusing a field highlights its box.</li>
  * </ul>
  */
-@Route("ai-ui/ai-form-filler")
+@Route("ai-ui/examples/ai-form-filler")
 @PageTitle("AI Form Filler *")
 @Menu(order = 4)
 @StyleSheet("views/ai-ui.css")

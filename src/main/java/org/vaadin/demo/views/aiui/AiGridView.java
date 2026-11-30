@@ -21,7 +21,7 @@ import java.time.LocalDate;
  * write the SQL behind the grid; columns, renderers and lazy loading are generated. The
  * {@link ExpenseDatabaseProvider} restricts it to the read-only EXPENSE table.
  */
-@Route("ai-ui/ai-grid")
+@Route("ai-ui/examples/ai-grid")
 @PageTitle("AI Grid *")
 @Menu(order = 5)
 @StyleSheet("views/ai-ui.css")

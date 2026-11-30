@@ -19,7 +19,7 @@ import java.time.LocalDate;
  * Use case 6: AI-generated chart. {@link ChartAiController} lets the LLM write one SQL query per
  * series and the Highcharts configuration; both are applied together at the end of the turn.
  */
-@Route("ai-ui/ai-chart")
+@Route("ai-ui/examples/ai-chart")
 @PageTitle("AI Chart *")
 @Menu(order = 6)
 @StyleSheet("views/ai-ui.css")

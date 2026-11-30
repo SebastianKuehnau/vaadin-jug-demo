@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.helloaidrivenui;
+package org.vaadin.demo.views.aiui.helloaidrivenui;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
@@ -14,7 +14,6 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
-import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.IntStream;
@@ -24,9 +23,9 @@ import java.util.stream.IntStream;
  * in the UI itself through a tool. Switch between the variants in {@link #ask()}.
  * Variant 4 streams the answer token by token into the text area.
  */
-@Route("hello-ai-driven-ui")
-@PageTitle("Hello AI-Driven UI")
-@Menu(order = 2, icon = LineAwesomeIconUrl.MAGIC_SOLID)
+@Route("ai-ui/hello-ai-driven-ui")
+@PageTitle("Hello AI-Driven UI (code)")
+@Menu(order = 2)
 public class HelloAiDrivenUiView extends VerticalLayout {
 
     private final TextField taskField = new TextField("Task");

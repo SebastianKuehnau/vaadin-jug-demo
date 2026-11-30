@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * Navigation assistant with plain Vaadin and Spring AI (no commercial AI components): a chat that
  * recommends the view that fits the user's request and navigates there through a tool.
  */
-@Route("ai-ui/nav-assistant")
+@Route("ai-ui/examples/nav-assistant")
 @PageTitle("Navigation-Assistant")
 @Menu(order = 1)
 @StyleSheet("views/ai-ui.css")
@@ -42,19 +42,19 @@ public class NavAssistantView extends VerticalLayout {
         DESTINATIONS.put("customer-list", "Customer List — all customers in a grid with a simple text filter.");
         DESTINATIONS.put("ai-ui/draiv/customer-ai-filter", "Customer List with AI Filter — find customers by describing "
                 + "them, e.g. by city, country, credit rating, revenue or last order.");
-        DESTINATIONS.put("ai-ui/nav-assistant", "Navigation-Assistant — chat that explains which view "
+        DESTINATIONS.put("ai-ui/examples/nav-assistant", "Navigation-Assistant — chat that explains which view "
                 + "fits the user's request and can open it.");
-        DESTINATIONS.put("ai-ui/form-filler", "Form Filler — capture a new expense from free text (e.g. a pasted "
+        DESTINATIONS.put("ai-ui/examples/form-filler", "Form Filler — capture a new expense from free text (e.g. a pasted "
                 + "e-mail or a short description): the AI fills the expense form from it.");
-        DESTINATIONS.put("ai-ui/compliance", "Compliance Check — write or improve the description (business "
+        DESTINATIONS.put("ai-ui/examples/compliance", "Compliance Check — write or improve the description (business "
                 + "purpose) of an expense; the AI checks it against the company expense policy and suggests a "
                 + "compliant wording.");
-        DESTINATIONS.put("ai-ui/ai-form-filler", "AI Form Filler — capture a new expense from a receipt photo or "
+        DESTINATIONS.put("ai-ui/examples/ai-form-filler", "AI Form Filler — capture a new expense from a receipt photo or "
                 + "scan: upload it and the AI fills the expense form, shows how confident it is and where on the "
                 + "receipt each value was found.");
-        DESTINATIONS.put("ai-ui/ai-grid", "AI Grid — ask questions about existing expenses and get the answer as "
+        DESTINATIONS.put("ai-ui/examples/ai-grid", "AI Grid — ask questions about existing expenses and get the answer as "
                 + "a table, e.g. top expenses, totals per employee or per category, rejected claims.");
-        DESTINATIONS.put("ai-ui/ai-chart", "AI Chart — visualize expenses as a chart from a natural-language "
+        DESTINATIONS.put("ai-ui/examples/ai-chart", "AI Chart — visualize expenses as a chart from a natural-language "
                 + "request, e.g. monthly totals, share per category, comparison of departments.");
     }
 

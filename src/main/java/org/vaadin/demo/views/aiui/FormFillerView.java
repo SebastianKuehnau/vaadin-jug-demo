@@ -21,7 +21,7 @@ import java.time.LocalDate;
  * types free text, Spring AI's structured output turns it into an {@link Expense} and the
  * {@link ExpenseForm}'s Binder shows it.
  */
-@Route("ai-ui/form-filler")
+@Route("ai-ui/examples/form-filler")
 @PageTitle("Form Filler")
 @Menu(order = 2)
 @StyleSheet("views/ai-ui.css")
@@ -30,8 +30,8 @@ public class FormFillerView extends FlexLayout {
     private static final String SYSTEM_PROMPT = """
             Extract an expense claim from the user's text. Today is %s.
             Fill only values the text supports, use null for everything else (never an empty string). Do not invent values.
-            Amount is the gross total including VAT; VAT only if the text states it. Description: one factual English sentence \
-            with the business purpose.
+            Amount is the gross total including VAT; VAT only if the text states it.
+            Description: one factual English sentence with the business purpose.
             """;
 
     private final ExpenseForm form = new ExpenseForm();

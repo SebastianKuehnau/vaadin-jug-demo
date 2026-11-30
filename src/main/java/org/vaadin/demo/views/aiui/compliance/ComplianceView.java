@@ -28,7 +28,7 @@ import java.time.LocalDate;
  * error state, the rule badges and whether the expense can be saved. All other fields are given
  * (read-only).
  */
-@Route("ai-ui/compliance")
+@Route("ai-ui/examples/compliance")
 @PageTitle("Compliance Check")
 @Menu(order = 3)
 @StyleSheet("views/ai-ui.css")
