@@ -1,10 +1,11 @@
 /* AI-Driven UI view (org.vaadin.demo.views.aiui) — Aura theme */
 
-/* The content part is a scroller: keep --vaadin-scroller-padding-inline in sync with its padding,
-   otherwise its overflow indicators stick out by the old padding -> horizontal scrollbar. */
-.ai-ui-view vaadin-tabsheet::part(content) {
-  padding-inline: 0;
-  --vaadin-scroller-padding-inline: 0px;
+/* The FlexLayout views have no padding of their own (the VerticalLayout views do). */
+.form-filler-view,
+.compliance-view,
+.ai-form-filler-view {
+  padding: var(--vaadin-padding-m);
+  box-sizing: border-box;
 }
 
 .prompt-suggestions {
@@ -35,9 +36,9 @@
 
 /* --- Receipt → Form ------------------------------------------------------------------- */
 
-.receipt-tab,
-.form-filler-tab,
-.compliance-tab {
+.ai-form-filler-view,
+.form-filler-view,
+.compliance-view {
   gap: var(--vaadin-gap-l);
   align-items: flex-start;
   overflow: auto;

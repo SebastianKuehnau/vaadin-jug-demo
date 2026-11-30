@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.ai.grid.AiDataRow;
 import com.vaadin.flow.component.ai.grid.GridAiController;
 import com.vaadin.flow.component.ai.orchestrator.AiOrchestrator;
@@ -17,7 +21,11 @@ import java.time.LocalDate;
  * write the SQL behind the grid; columns, renderers and lazy loading are generated. The
  * {@link ExpenseDatabaseProvider} restricts it to the read-only EXPENSE table.
  */
-public class AiGridTab extends VerticalLayout {
+@Route("ai-ui/ai-grid")
+@PageTitle("AI Grid *")
+@Menu(order = 5)
+@StyleSheet("views/ai-ui.css")
+public class AiGridView extends VerticalLayout {
 
     private static final String SYSTEM_PROMPT = """
             You build tables of the company's expense claims for the user. Today is %s.
@@ -27,7 +35,8 @@ public class AiGridTab extends VerticalLayout {
             short sentence describing it.
             """;
 
-    public AiGridTab(LlmProviders llmProviders, ExpenseDatabaseProvider expenseDatabase) {
+    public AiGridView(LlmProviders llmProviders, ExpenseDatabaseProvider expenseDatabase) {
+        addClassName("ai-grid-view");
         setSizeFull();
 
         Grid<AiDataRow> grid = new Grid<>();

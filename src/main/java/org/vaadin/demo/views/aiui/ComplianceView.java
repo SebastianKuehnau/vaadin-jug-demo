@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
@@ -47,7 +51,11 @@ import java.util.stream.Collectors;
  * rewrite. A compliant description is saved directly; despite a warning the user can still
  * "Save anyway" after confirming the violations (the expense then needs manual review).
  */
-public class ComplianceTab extends FlexLayout {
+@Route("ai-ui/compliance")
+@PageTitle("Compliance Check")
+@Menu(order = 3)
+@StyleSheet("views/ai-ui.css")
+public class ComplianceView extends FlexLayout {
 
     private final TextField employee = new TextField("Employee");
     private final DatePicker date = new DatePicker("Date");
@@ -73,10 +81,10 @@ public class ComplianceTab extends FlexLayout {
     /** Violation messages of the last check; empty if the description was compliant. */
     private List<String> checkedViolations = List.of();
 
-    public ComplianceTab(ComplianceService complianceService, ExpenseRepository expenseRepository) {
+    public ComplianceView(ComplianceService complianceService, ExpenseRepository expenseRepository) {
         this.complianceService = complianceService;
         this.expenseRepository = expenseRepository;
-        addClassName("compliance-tab");
+        addClassName("compliance-view");
         setFlexWrap(FlexWrap.WRAP);
         setSizeFull();
 

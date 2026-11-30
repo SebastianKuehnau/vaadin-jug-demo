@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.messages.MessageInput;
 import com.vaadin.flow.component.messages.MessageList;
@@ -23,9 +27,13 @@ import java.util.stream.Collectors;
 
 /**
  * Navigation assistant with plain Vaadin and Spring AI (no commercial AI components): a chat that
- * recommends the view or tab that fits the user's request and navigates there through a tool.
+ * recommends the view that fits the user's request and navigates there through a tool.
  */
-public class NavAssistantTab extends VerticalLayout {
+@Route("ai-ui/nav-assistant")
+@PageTitle("Navigation-Assistant")
+@Menu(order = 1)
+@StyleSheet("views/ai-ui.css")
+public class NavAssistantView extends VerticalLayout {
 
     /** Every place the assistant can navigate to: route → what the user can do there. */
     private static final Map<String, String> DESTINATIONS = new LinkedHashMap<>();
@@ -34,7 +42,7 @@ public class NavAssistantTab extends VerticalLayout {
         DESTINATIONS.put("customer-list", "Customer List — all customers in a grid with a simple text filter.");
         DESTINATIONS.put("customer-ai-filter", "Customer List with AI Filter — find customers by describing "
                 + "them, e.g. by city, country, credit rating, revenue or last order.");
-        DESTINATIONS.put("ai-ui/nav-assistant", "Navigation-Assistant — chat that explains which tab or view "
+        DESTINATIONS.put("ai-ui/nav-assistant", "Navigation-Assistant — chat that explains which view "
                 + "fits the user's request and can open it.");
         DESTINATIONS.put("ai-ui/form-filler", "Form Filler — capture a new expense from free text (e.g. a pasted "
                 + "e-mail or a short description): the AI fills the expense form from it.");
@@ -66,9 +74,9 @@ public class NavAssistantTab extends VerticalLayout {
     /** The conversation so far, sent with every request so that "yes, go there" works. */
     private final List<Message> history = new ArrayList<>();
 
-    public NavAssistantTab(OpenAiResponsesChatModel chatModel) {
+    public NavAssistantView(OpenAiResponsesChatModel chatModel) {
         setSizeFull();
-        addClassName("assistant-tab");
+        addClassName("nav-assistant-view");
 
         String destinations = DESTINATIONS.entrySet().stream()
                 .map(entry -> "- " + entry.getKey() + ": " + entry.getValue())

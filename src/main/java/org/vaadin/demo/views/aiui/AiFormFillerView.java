@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.HasValue;
@@ -54,7 +58,11 @@ import java.util.Map;
  *     <li>the receipt preview gets a highlighted box per value; focusing a field highlights its box.</li>
  * </ul>
  */
-public class ReceiptTab extends FlexLayout {
+@Route("ai-ui/ai-form-filler")
+@PageTitle("AI Form Filler *")
+@Menu(order = 4)
+@StyleSheet("views/ai-ui.css")
+public class AiFormFillerView extends FlexLayout {
 
     private static final String DEMO_RECEIPTS = "/META-INF/resources/demo-receipts/";
     private static final String DEFAULT_EMPLOYEE = "Me";
@@ -89,9 +97,9 @@ public class ReceiptTab extends FlexLayout {
     private final Map<HasValue<?, ?>, List<Div>> regionsByField = new HashMap<>();
     private AiAttachment receipt;
 
-    public ReceiptTab(LlmProviders llmProviders, ExpenseRepository expenseRepository) {
+    public AiFormFillerView(LlmProviders llmProviders, ExpenseRepository expenseRepository) {
         this.expenseRepository = expenseRepository;
-        addClassName("receipt-tab");
+        addClassName("ai-form-filler-view");
         setFlexWrap(FlexWrap.WRAP);
         setSizeFull();
 
@@ -185,7 +193,7 @@ public class ReceiptTab extends FlexLayout {
     }
 
     private static byte[] readSample(String file) {
-        try (InputStream in = ReceiptTab.class.getResourceAsStream(DEMO_RECEIPTS + file)) {
+        try (InputStream in = AiFormFillerView.class.getResourceAsStream(DEMO_RECEIPTS + file)) {
             return in.readAllBytes();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -300,7 +308,7 @@ public class ReceiptTab extends FlexLayout {
         if (form.getBinder().writeBeanIfValid(expense)) {
             expense.setDepartment("Developer Relations");
             expenseRepository.save(expense);
-            Notification.show("Expense saved — try asking for it in the AI Grid tab.", 4000,
+            Notification.show("Expense saved — try asking for it in the AI Grid view.", 4000,
                     Notification.Position.BOTTOM_END).addThemeVariants(NotificationVariant.SUCCESS);
             reset();
         } else {

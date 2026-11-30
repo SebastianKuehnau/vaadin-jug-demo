@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;

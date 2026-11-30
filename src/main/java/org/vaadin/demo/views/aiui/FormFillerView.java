@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H3;
@@ -17,7 +21,11 @@ import java.time.LocalDate;
  * types free text, Spring AI's structured output turns it into an {@link Expense} and the
  * {@link ExpenseForm}'s Binder shows it.
  */
-public class FormFillerTab extends FlexLayout {
+@Route("ai-ui/form-filler")
+@PageTitle("Form Filler")
+@Menu(order = 2)
+@StyleSheet("views/ai-ui.css")
+public class FormFillerView extends FlexLayout {
 
     private static final String SYSTEM_PROMPT = """
             Extract an expense claim from the user's text. Today is %s.
@@ -30,9 +38,9 @@ public class FormFillerTab extends FlexLayout {
     private final TextArea input = new TextArea("Your text");
     private final ChatClient chatClient;
 
-    public FormFillerTab(OpenAiResponsesChatModel chatModel) {
+    public FormFillerView(OpenAiResponsesChatModel chatModel) {
         chatClient = ChatClient.create(chatModel);
-        addClassName("form-filler-tab");
+        addClassName("form-filler-view");
         setFlexWrap(FlexWrap.WRAP);
         setSizeFull();
 

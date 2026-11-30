@@ -1,5 +1,9 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.ai.chart.ChartAiController;
 import com.vaadin.flow.component.ai.orchestrator.AiOrchestrator;
 import com.vaadin.flow.component.charts.Chart;
@@ -15,7 +19,11 @@ import java.time.LocalDate;
  * Use case 6: AI-generated chart. {@link ChartAiController} lets the LLM write one SQL query per
  * series and the Highcharts configuration; both are applied together at the end of the turn.
  */
-public class AiChartTab extends VerticalLayout {
+@Route("ai-ui/ai-chart")
+@PageTitle("AI Chart *")
+@Menu(order = 6)
+@StyleSheet("views/ai-ui.css")
+public class AiChartView extends VerticalLayout {
 
     private static final String SYSTEM_PROMPT = """
             You build charts of the company's expense claims for the user. Today is %s.
@@ -34,7 +42,8 @@ public class AiChartTab extends VerticalLayout {
             - quarter: TO_CHAR(EXPENSE_DATE, 'YYYY-"Q"Q'), e.g. 2026-Q1
             """;
 
-    public AiChartTab(LlmProviders llmProviders, ExpenseDatabaseProvider expenseDatabase) {
+    public AiChartView(LlmProviders llmProviders, ExpenseDatabaseProvider expenseDatabase) {
+        addClassName("ai-chart-view");
         setSizeFull();
 
         Chart chart = new Chart();

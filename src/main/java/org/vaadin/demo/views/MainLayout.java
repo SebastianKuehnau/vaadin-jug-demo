@@ -17,8 +17,6 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
 
-import java.util.List;
-
 /**
  * The main view is a top-level placeholder for other views.
  */
@@ -58,19 +56,17 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
 
     private SideNav createNavigation() {
         var nav = new SideNav();
-
-        List<MenuEntry> menuEntries = MenuConfiguration.getMenuEntries();
-        menuEntries.forEach(entry -> {
-            if (entry.icon() != null) {
-                nav.addItem(new SideNavItem(entry.title(), entry.path(), new SvgIcon(entry.icon())));
-            } else {
-                nav.addItem(new SideNavItem(entry.title(), entry.path()));
-            }
-        });
-
-        nav.getItems().forEach(item -> item.setMatchNested(true));
-
+        // The tree nests views under their logical route parent, e.g. /ai-ui/form-filler under /ai-ui.
+        MenuConfiguration.getMenuEntriesTree().forEach(entry -> nav.addItem(toItem(entry)));
         return nav;
+    }
+
+    private SideNavItem toItem(MenuEntry entry) {
+        var item = entry.icon() != null
+                ? new SideNavItem(entry.title(), entry.path(), new SvgIcon(entry.icon()))
+                : new SideNavItem(entry.title(), entry.path());
+        entry.children().forEach(child -> item.addItem(toItem(child)));
+        return item;
     }
 
     private Footer createFooter() {

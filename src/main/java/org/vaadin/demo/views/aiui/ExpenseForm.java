@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.tabs;
+package org.vaadin.demo.views.aiui;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasValue;
@@ -19,7 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The expense form of the Form Filler and AI Form Filler tabs, bound to {@link Expense}.
+ * The expense form of the Form Filler and AI Form Filler views, bound to {@link Expense}.
  * Load and save through {@link #getBinder()}.
  */
 public class ExpenseForm extends FormLayout {
