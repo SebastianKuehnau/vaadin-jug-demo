@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.customeraifilter;
+package org.vaadin.demo.views.draiv.customeraifilter;
 
 import com.vaadin.draiv.ai.ui.AgentScope;
 import com.vaadin.draiv.ai.ui.AiGoalBar;
@@ -15,16 +15,13 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.vaadin.demo.data.Customer;
 import org.vaadin.demo.repository.CustomerRepository;
-import org.vaadin.demo.views.customeraifilter.services.CustomerFilter;
-import org.vaadin.demo.views.customeraifilter.services.CustomerSpecifications;
-import org.vaadin.lineawesome.LineAwesomeIconUrl;
+import org.vaadin.demo.views.draiv.customeraifilter.services.CustomerFilter;
+import org.vaadin.demo.views.draiv.customeraifilter.services.CustomerSpecifications;
 
-import javax.swing.*;
 import java.text.NumberFormat;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
 /**
  * Customer list with an AI filter — the only place draiv components are used: an {@link AiGoalBar} drives the
@@ -33,9 +30,9 @@ import java.util.Optional;
  * correct) the resulting criteria. {@link AgentScope#within} keeps the agent inside the form —
  * the grid rows and the rest of the page never enter its context.
  */
-@Route("customer-ai-filter")
+@Route("ai-ui/draiv/customer-ai-filter")
 @PageTitle("Customer List with AI Filter")
-@Menu(order = 5, icon = LineAwesomeIconUrl.FILTER_SOLID)
+@Menu(order = 1)
 public class CustomerAiFilterView extends VerticalLayout {
 
     private static final NumberFormat REVENUE_FORMAT = NumberFormat.getNumberInstance(Locale.GERMANY);

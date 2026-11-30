@@ -40,7 +40,7 @@ public class NavAssistantView extends VerticalLayout {
 
     static {
         DESTINATIONS.put("customer-list", "Customer List — all customers in a grid with a simple text filter.");
-        DESTINATIONS.put("customer-ai-filter", "Customer List with AI Filter — find customers by describing "
+        DESTINATIONS.put("ai-ui/draiv/customer-ai-filter", "Customer List with AI Filter — find customers by describing "
                 + "them, e.g. by city, country, credit rating, revenue or last order.");
         DESTINATIONS.put("ai-ui/nav-assistant", "Navigation-Assistant — chat that explains which view "
                 + "fits the user's request and can open it.");
@@ -78,7 +78,7 @@ public class NavAssistantView extends VerticalLayout {
         setSizeFull();
         addClassName("nav-assistant-view");
 
-        String destinations = DESTINATIONS.entrySet().stream()
+        var destinations = DESTINATIONS.entrySet().stream()
                 .map(entry -> "- " + entry.getKey() + ": " + entry.getValue())
                 .collect(Collectors.joining("\n"));
         chatClient = ChatClient.builder(chatModel)
@@ -91,7 +91,7 @@ public class NavAssistantView extends VerticalLayout {
         addMessage("Assistant", "Hi! Tell me what you want to do — e.g. *\"I have a taxi receipt to "
                 + "submit\"* — and I'll show you the right place.");
 
-        MessageInput messageInput = new MessageInput(event -> send(event.getValue()));
+        var messageInput = new MessageInput(event -> send(event.getValue()));
         messageInput.setWidthFull();
 
         add(new PromptSuggestions(this::send,

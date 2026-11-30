@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.customeraifilter.services;
+package org.vaadin.demo.views.draiv.customeraifilter.services;
 
 import org.vaadin.demo.data.CreditRating;
 

@@ -1,0 +1,156 @@
+/* More Examples view (org.vaadin.demo.views.draiv.MoreExamplesView) — a slide from the talk, rebuilt in CSS.
+   Fixed slide colors on purpose, like the Call AI Principles view. */
+
+.more-examples-view {
+  --slide-blue: #0968f6;
+  --slide-text: #121a24;
+  --slide-muted: #2a323d;
+  --card-text: #1a1a1a;
+  --card-muted: #555d6b;
+  --card-light: #7a8292;
+  --card-line: #e1e6ed;
+  --card-link: #4f7cf7;
+
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3rem clamp(2rem, 10vw, 10rem);
+  padding: 3rem clamp(1rem, 5vw, 4rem);
+  background: white;
+  color: var(--slide-text);
+  font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
+}
+
+/* --- Left: title and talk reference ----------------------------------------------- */
+
+.more-examples-view .text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+  max-width: 30rem;
+}
+
+.more-examples-view .eyebrow {
+  color: var(--slide-blue);
+  font-family: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.more-examples-view h1 {
+  margin: 0.5rem 0 3rem;
+  color: var(--slide-text);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.more-examples-view .speaker,
+.more-examples-view .event,
+.more-examples-view .talk-link {
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.more-examples-view .speaker {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.more-examples-view .event {
+  color: var(--slide-muted);
+  font-size: 1.5rem;
+}
+
+.more-examples-view .talk-link {
+  color: var(--slide-blue);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* --- Right: the talk card, measured on vaadin.com/vaadin-create-2026 ------------------
+   The original is 384px wide on a 16px base; all sizes here are in em, so the card scales with
+   its font-size (1.25 → 480px wide, about the size it has on the slide). */
+
+.more-examples-view .talk-card {
+  --card-title: #0f0f0f;
+  --card-text: #3f4d62;
+  --card-light: #657892;
+  --card-line: #e0e9f4;
+  --card-link: #1a81fa;
+
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 24em;
+  font-size: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #d6e0ed;
+  border-radius: 6px;
+  background: white;
+  text-decoration: none;
+}
+
+.more-examples-view .talk-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.more-examples-view .talk-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5em;
+}
+
+.more-examples-view .talk-card__title {
+  min-height: 3.2em;
+  margin-bottom: 0.8em;
+  color: var(--card-title);
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.more-examples-view .talk-card__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1em;
+  color: var(--card-text);
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.more-examples-view .talk-card__person {
+  display: flex;
+  flex-direction: column;
+  padding: 1em 0;
+  border-block: 1px solid var(--card-line);
+}
+
+.more-examples-view .talk-card__speaker {
+  color: var(--card-text);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.more-examples-view .talk-card__role {
+  color: var(--card-light);
+  font-size: 0.875em;
+  line-height: 1.7;
+}
+
+.more-examples-view .talk-card__watch {
+  margin-top: 1em;
+  color: var(--card-link);
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.6;
+}

@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.customeraifilter;
+package org.vaadin.demo.views.draiv.customeraifilter;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
@@ -12,7 +12,7 @@ import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.component.textfield.BigDecimalField;
 import com.vaadin.flow.component.textfield.TextField;
 import org.vaadin.demo.data.CreditRating;
-import org.vaadin.demo.views.customeraifilter.services.CustomerFilter;
+import org.vaadin.demo.views.draiv.customeraifilter.services.CustomerFilter;
 
 import java.util.List;
 import java.util.function.Consumer;

@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.customeraifilter.services;
+package org.vaadin.demo.views.draiv.customeraifilter.services;
 
 import com.vaadin.draiv.ai.mcp.CapabilityMcpTools;
 import com.vaadin.draiv.ai.presenter.PresenterToolCatalog;

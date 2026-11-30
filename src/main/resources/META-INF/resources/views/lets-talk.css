@@ -1,0 +1,36 @@
+/* Let's Talk view (org.vaadin.demo.views.draiv.LetsTalkView) — Aura theme */
+
+.lets-talk-view {
+  max-width: 1000px;
+}
+
+.lets-talk-view p {
+  margin: 0;
+}
+
+.lets-talk-primary {
+  font-weight: var(--aura-font-weight-semibold);
+}
+
+.lets-talk-screenshot {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  border-radius: var(--vaadin-radius-m);
+  overflow: hidden;
+  box-shadow: var(--aura-shadow-m);
+}
+
+.lets-talk-screenshot img {
+  width: 100%;
+  height: auto;
+}
+
+.lets-talk-view pre {
+  margin: 0;
+  padding: var(--vaadin-padding-s) var(--vaadin-padding-m);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--vaadin-background-container, rgba(0, 0, 0, 0.05));
+  font-size: var(--aura-font-size-s);
+  overflow-x: auto;
+}
