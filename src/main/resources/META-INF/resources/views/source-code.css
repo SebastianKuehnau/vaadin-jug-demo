@@ -1,0 +1,165 @@
+/* Source code panel (org.vaadin.demo.views.sourcecode), colored like Vaadin's official IntelliJ
+   IDEA color schemes "Vaadin Dark" and "Vaadin Light" (brand assets, Java colors).
+   Inverted on purpose, so the code stands out: Vaadin Dark while the app is light, Vaadin Light
+   while the app is dark. light-dark(a, b) picks a in the light scheme, b in the dark one. */
+
+/* MainLayout's content area: a split layout with the view and the source panel, plus the code
+   button on the right edge. Only the view and the panel scroll, never the whole page. */
+.content-area {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.content-split {
+  height: 100%;
+}
+
+.content-split > .view-area {
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+/* Closed: no splitter, no panel — the view gets the full width. */
+.content-split--closed::part(splitter),
+.content-split--closed > .source-panel {
+  display: none;
+}
+
+.source-panel {
+  /*                         Vaadin Dark  Vaadin Light */
+  --code-background: light-dark(#000000, #ffffff);
+  --code-header-background: light-dark(#1e1f22, #f7f8fa);
+  --code-border: light-dark(#313438, #ebecf0);
+  --code-text: light-dark(#bcbec4, #080808);
+  --code-header-text: light-dark(#bcbec4, #080808);
+  --code-line-number: light-dark(#4b5059, #aeb3c2);
+  --code-keyword: light-dark(#7dcfff, #0c48c9);
+  --code-string: light-dark(#0adcc3, #0bb59a);
+  --code-number: light-dark(#0adcc3, #32407a);
+  --code-comment: light-dark(#414247, #8c8c8c);
+  --code-annotation: light-dark(#2e9bdb, #d40cd4);
+  --code-field: light-dark(#d39af7, #3badff);
+  --code-declaration: light-dark(#7aa2f7, #04869a);
+  --code-call: light-dark(#7a7e85, #000000);
+  --code-class: light-dark(#bcbec4, #5c5c5c);
+
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  background: var(--code-background);
+  animation: source-slide-in 0.25s ease-out;
+}
+
+@keyframes source-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+/* The code button: half cut off at the right edge, vertically centered, unobtrusive. */
+.source-button {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: 3rem;
+  height: 3rem;
+  min-width: 0;
+  padding: 0 0 0 0.55rem;
+  justify-content: flex-start;
+  border-radius: 50%;
+  background: var(--vaadin-background-container, #f2f3f5);
+  box-shadow: var(--aura-shadow-s);
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.source-button:hover,
+.source-button:focus-visible {
+  opacity: 1;
+}
+
+/* Only in the closed-menu presentation mode, and not while the panel is open. */
+vaadin-app-layout[drawer-opened] .source-button,
+.source-button--hidden,
+.source-button[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .source-button {
+    display: none;
+  }
+}
+
+.source-panel__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.15rem 0.25rem 0.15rem 1rem;
+  border-bottom: 1px solid var(--code-border);
+  background: var(--code-header-background);
+  color: var(--code-header-text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* Header of every further file (e.g. a helper class below the tab's own code). */
+.source-panel__file {
+  display: block;
+  padding: 0.4rem 1rem;
+  border-block: 1px solid var(--code-border);
+  background: var(--code-header-background);
+  color: var(--code-header-text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.source-code {
+  display: flex;
+  background: var(--code-background);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.source-code pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  white-space: pre;
+}
+
+.source-code__gutter {
+  flex: none;
+  border-right: 1px solid var(--code-border);
+  color: var(--code-line-number);
+  text-align: right;
+  user-select: none;
+}
+
+.source-code__code {
+  color: var(--code-text);
+}
+
+/* The line marked with "// focus": its line number stands out, like the current line in the IDE. */
+.source-code .source-focus-line {
+  color: var(--code-text);
+  font-weight: 700;
+}
+
+.source-code .tok-keyword { color: var(--code-keyword); }
+.source-code .tok-string { color: var(--code-string); }
+.source-code .tok-number { color: var(--code-number); }
+.source-code .tok-comment { color: var(--code-comment); font-style: italic; }
+.source-code .tok-annotation { color: var(--code-annotation); }
+.source-code .tok-field { color: var(--code-field); }
+.source-code .tok-constant { color: var(--code-field); font-style: italic; }
+.source-code .tok-declaration { color: var(--code-declaration); }
+.source-code .tok-call { color: var(--code-call); }
+.source-code .tok-class { color: var(--code-class); }
