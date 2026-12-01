@@ -1,0 +1,179 @@
+/* Takeaways view (org.vaadin.demo.views.takeaways) — the wrap-up slide of the talk.
+   Built as a 16:9 slide that scales as a whole: every position and size is in cqw (1% of the slide
+   width, i.e. 91440 EMU in Google Slides), taken from the slide. So the layout and the line breaks
+   stay the same at any window size. Fixed slide colors on purpose. */
+
+.takeaways-view {
+  --slide-blue: #0968f6;
+  --slide-text: #121a24;
+  --slide-muted: #2a323d;
+  --card-background: #f1f5fb;
+  --card-divider: #c9d6ea;
+
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: white;
+  container-type: size;
+}
+
+.takeaways-view .slide {
+  position: relative;
+  /* As large as possible while keeping 16:9 inside the view. */
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  color: var(--slide-text);
+  font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
+}
+
+.takeaways-view .slide *,
+.takeaways-view .slide {
+  box-sizing: border-box;
+}
+
+.takeaways-view .slide > *,
+.takeaways-view .card > *,
+.takeaways-view .approaches > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* --- Heading --------------------------------------------------------------------------- */
+
+.takeaways-view .eyebrow {
+  left: 8.33cqw;
+  top: 5.8cqw;
+  color: var(--slide-blue);
+  font-family: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.389cqw;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.takeaways-view h1 {
+  left: 8.33cqw;
+  top: 8.42cqw;
+  color: var(--slide-text);
+  font-size: 3.889cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* --- Cards ----------------------------------------------------------------------------- */
+
+.takeaways-view .card {
+  width: 26.575cqw;
+  border-radius: 2.6cqw;
+  background: var(--card-background);
+}
+
+/* Top row: 17.22cqw high, bottom row: 15.28cqw; three columns at 8.333 / 37.407 / 66.482cqw. */
+.takeaways-view .card-1 { left: 8.333cqw; top: 14.722cqw; width: 55.649cqw; height: 17.221cqw; }
+.takeaways-view .card-2 { left: 66.482cqw; top: 14.722cqw; height: 17.221cqw; }
+.takeaways-view .card-3 { left: 8.333cqw; top: 34.167cqw; height: 15.279cqw; }
+.takeaways-view .card-4 { left: 37.407cqw; top: 34.167cqw; height: 15.279cqw; }
+.takeaways-view .card-5 { left: 66.482cqw; top: 34.167cqw; height: 15.279cqw; }
+
+.takeaways-view .bar {
+  left: 1.944cqw;
+  top: 1.667cqw;
+  width: 2.779cqw;
+  height: 0.417cqw;
+  background: var(--slide-blue);
+}
+
+.takeaways-view .number {
+  left: 1.972cqw;
+  top: 2.72cqw;
+  color: var(--slide-blue);
+  font-family: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.667cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.takeaways-view .title {
+  left: 1.972cqw;
+  top: 6.16cqw;
+  color: var(--slide-text);
+  font-size: 1.944cqw;
+  font-weight: 700;
+  line-height: 1.29;
+}
+
+.takeaways-view .card-1 .title {
+  top: 5.66cqw;
+}
+
+/* Fixed line breaks (one span per line), like on the slide. */
+.takeaways-view .title > span,
+.takeaways-view .approach .text > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* --- Card 1: structured output vs. tool calling --------------------------------------- */
+
+.takeaways-view .approaches {
+  left: 0;
+  top: 9.111cqw;
+  width: 100%;
+  height: 7cqw;
+}
+
+.takeaways-view .approach {
+  top: 0;
+  width: 24.71cqw;
+}
+
+.takeaways-view .approach:first-child {
+  left: 1.972cqw;
+}
+
+.takeaways-view .approach:last-child {
+  left: 28.963cqw;
+}
+
+.takeaways-view .approach > * {
+  display: block;
+}
+
+.takeaways-view .approach .name {
+  color: var(--slide-blue);
+  font-family: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.389cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.takeaways-view .approach .text {
+  margin-top: 1cqw;
+  color: var(--slide-muted);
+  font-size: 1.528cqw;
+  line-height: 1.23;
+}
+
+.takeaways-view .divider {
+  left: 27.824cqw;
+  top: 0.056cqw;
+  width: max(1px, 0.139cqw);
+  height: 6.112cqw;
+  background: var(--card-divider);
+}
+
+/* --- Vaadin logo ------------------------------------------------------------------------ */
+
+.takeaways-view .logo {
+  left: 88.1cqw;
+  top: 51.28cqw;
+  width: 7.1cqw;
+  height: auto;
+}

@@ -31,12 +31,12 @@ public class CallAiPrinciplesView extends Div {
                 section("Tool calling", "several small round trips, the model decides each step"),
                 diagram(true,
                         box("Vaadin app", "runs each @Tool method, updates the UI", "app"),
-                        styled(new Div(arrow("prompt + tool list", "right", null),
-                                arrow("tool call 1", "left", null),
-                                arrow("result 1", "right", null),
-                                arrow("tool call 2", "left", null),
-                                arrow("result 2", "right", null),
-                                arrow("final answer", "left", "final")), "arrows"),
+                        styled(new Div(arrow("prompt + tool list", "right", "w1"),
+                                arrow("tool call 1", "left", "w2"),
+                                arrow("result 1", "right", "w2"),
+                                arrow("tool call 2", "left", "w3"),
+                                arrow("result 2", "right", "w3"),
+                                arrow("final answer", "left", "w3", "final")), "arrows"),
                         box("LLM", "picks the next tool or answers", "llm")),
 
                 styled(new Div(), "divider"),
@@ -44,8 +44,8 @@ public class CallAiPrinciplesView extends Div {
                 section("Structured output", "one round trip, large messages"),
                 diagram(false,
                         box("Vaadin app", "validates the JSON, updates the UI", "app"),
-                        styled(new Div(arrow("prompt + JSON schema", "right", "big"),
-                                arrow("complete JSON result", "left", "big")), "arrows"),
+                        styled(new Div(arrow("prompt + JSON schema", "right", "big", "w5"),
+                                arrow("complete JSON result", "left", "big", "w6")), "arrows"),
                         box("LLM", "answers once", "llm")),
 
                 styled(new Div(styled(new Span("Rule of thumb"), "rule-of-thumb__label"),
@@ -74,10 +74,11 @@ public class CallAiPrinciplesView extends Div {
         return box;
     }
 
-    private static Div arrow(String label, String direction, String variant) {
+    /** An arrow with a label; variants like "w3" set the line weight (see call-ai-principles.css). */
+    private static Div arrow(String label, String direction, String... variants) {
         var arrow = new Div(new Span(label), new Div());
         arrow.addClassNames("arrow", "arrow--" + direction);
-        if (variant != null) {
+        for (var variant : variants) {
             arrow.addClassName("arrow--" + variant);
         }
         return arrow;

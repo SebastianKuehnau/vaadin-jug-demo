@@ -1,81 +1,91 @@
-/* Thank you view (org.vaadin.demo.views.thankyou) — the closing slide of the talk, rebuilt in CSS.
-   Fixed slide colors on purpose (black slide, also in light mode). */
+/* Thank you view (org.vaadin.demo.views.thankyou) — the closing slide of the talk.
+   Built as a 16:9 slide that scales as a whole: positions are percentages of the slide (taken
+   from the Google Slides layout), sizes are in cqw (1% of the slide width). So fonts, QR code,
+   deer and logo grow and shrink together and nothing wraps. Fixed slide colors on purpose. */
 
 .thank-you-view {
-  --slide-link: #008fff;
-
   box-sizing: border-box;
-  min-height: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem clamp(1rem, 6vw, 6rem);
+  justify-content: center;
+  overflow: hidden;
   background: black;
+  container-type: size;
+}
+
+.thank-you-view .slide {
+  position: relative;
+  /* As large as possible while keeping 16:9 inside the view. */
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
   color: white;
   font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
 }
 
-.thank-you-view .text {
-  display: flex;
-  flex-direction: column;
-  flex: 0 1 auto;
-  min-width: 0;
+.thank-you-view .slide > * {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .thank-you-view .questions {
-  width: fit-content;
-  background: linear-gradient(90deg, #0072ff, #00fffd);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  left: 7.3%;
+  top: 12.8%;
+  color: #008fff;
+  font-size: 7.78cqw;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.01em;
 }
 
-.thank-you-view h1 {
-  max-width: 10em;
-  margin: 2.5rem 0 2rem;
+.thank-you-view .thanks {
+  left: 7.3%;
+  top: 35.8%;
   color: white;
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-size: 3.89cqw;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.36;
 }
 
-.thank-you-view .footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 2rem clamp(2rem, 8vw, 7rem);
+.thank-you-view .thanks > span {
+  display: block;
 }
 
-.thank-you-view .links {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.thank-you-view .contact {
-  color: var(--slide-link);
+.thank-you-view .email,
+.thank-you-view .repository {
+  left: 7.3%;
+  color: #008fff;
   font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: clamp(1.1rem, 2vw, 1.75rem);
-  line-height: 1.55;
+  font-size: 1.94cqw;
+  line-height: 1.39;
   text-decoration: none;
 }
 
-.thank-you-view .contact > span {
+.thank-you-view .email {
+  top: 58.4%;
+}
+
+.thank-you-view .repository {
+  top: 65.1%;
+}
+
+.thank-you-view .repository > span {
   display: block;
 }
 
 .thank-you-view .qr-code {
-  display: block;
-  width: clamp(8rem, 15vw, 14rem);
-  padding: 1.1rem;
-  border-radius: 1.5rem;
-  background: white;
+  left: 36.75%;
+  top: 60.6%;
+  width: 13.3%;
   line-height: 0;
+}
+
+.thank-you-view .qr-code img,
+.thank-you-view .deer,
+.thank-you-view .logo {
+  display: block;
 }
 
 .thank-you-view .qr-code img {
@@ -83,16 +93,17 @@
   height: auto;
 }
 
+/* The deer image is cropped like on the slide; same box, original aspect ratio. */
 .thank-you-view .deer {
-  flex: 0 1 36rem;
-  min-width: 0;
-  max-height: calc(100vh - 10rem);
-  object-fit: contain;
+  left: 60.67%;
+  top: 4.19%;
+  width: 31.55%;
+  height: auto;
 }
 
-/* Narrow screens: the deer goes below the text. */
-@media (max-width: 900px) {
-  .thank-you-view {
-    flex-wrap: wrap;
-  }
+.thank-you-view .logo {
+  left: 88.1%;
+  top: 91.17%;
+  width: 7.1%;
+  height: auto;
 }

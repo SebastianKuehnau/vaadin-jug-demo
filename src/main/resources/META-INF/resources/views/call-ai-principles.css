@@ -149,12 +149,16 @@
   border-right: calc(var(--arrow-head) * 1.6) solid var(--arrow-color);
 }
 
-/* Structured output: thick arrows, bold labels; the answer's label sits below its arrow. */
+/* Line weights as on the slide (1.25 / 1.5 / 3 / 5 / 6 pt), arrow heads growing with them. */
+.call-ai-principles-view .arrow--w1 { --arrow-weight: 2.5px; --arrow-head: 7px; }
+.call-ai-principles-view .arrow--w2 { --arrow-weight: 3px; --arrow-head: 8px; }
+.call-ai-principles-view .arrow--w3 { --arrow-weight: 6px; --arrow-head: 12px; }
+.call-ai-principles-view .arrow--w5 { --arrow-weight: 10px; --arrow-head: 18px; }
+.call-ai-principles-view .arrow--w6 { --arrow-weight: 12px; --arrow-head: 21px; }
+
+/* Structured output: larger italic labels; the answer's label sits below its arrow. */
 .call-ai-principles-view .arrow--big {
-  --arrow-weight: 10px;
-  --arrow-head: 18px;
   font-size: 1.2rem;
-  font-weight: 700;
 }
 
 .call-ai-principles-view .arrow--big.arrow--left {
