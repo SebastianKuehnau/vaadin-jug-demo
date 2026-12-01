@@ -1,0 +1,11 @@
+/* Formatted customer grid (org.vaadin.demo.views.nutshell.customer.tabs.CustomerGrid) — Aura theme */
+
+/* Inactive customers: dimmed text. */
+vaadin-grid::part(inactive) {
+  color: var(--vaadin-text-color-secondary);
+}
+
+/* Column filters (ColumnFilterTab): compact fields in the second header row. */
+vaadin-grid .column-filter {
+  width: 100%;
+}
