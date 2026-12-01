@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.draiv.customeraifilter.services;
+package org.vaadin.demo.views.aiui.draiv.customeraifilter.services;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Path;

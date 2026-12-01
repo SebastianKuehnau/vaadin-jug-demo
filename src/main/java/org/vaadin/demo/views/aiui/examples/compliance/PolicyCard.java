@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.compliance;
+package org.vaadin.demo.views.aiui.examples.compliance;
 
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
@@ -6,7 +6,7 @@ import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
-import org.vaadin.demo.views.aiui.compliance.services.ComplianceRule;
+import org.vaadin.demo.views.aiui.examples.compliance.services.ComplianceRule;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;

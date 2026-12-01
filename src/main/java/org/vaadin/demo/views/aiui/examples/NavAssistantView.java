@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui;
+package org.vaadin.demo.views.aiui.examples;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.router.Menu;
@@ -8,7 +8,9 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.messages.MessageInput;
 import com.vaadin.flow.component.messages.MessageList;
 import com.vaadin.flow.component.messages.MessageListItem;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.popover.PopoverPosition;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
@@ -16,6 +18,7 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.vaadin.demo.views.aiui.shared.ExamplesButton;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -39,7 +42,7 @@ public class NavAssistantView extends VerticalLayout {
     private static final Map<String, String> DESTINATIONS = new LinkedHashMap<>();
 
     static {
-        DESTINATIONS.put("customer-list", "Customer List — all customers in a grid with a simple text filter.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list", "Customer List — all customers in a grid with a simple text filter.");
         DESTINATIONS.put("ai-ui/draiv/customer-ai-filter", "Customer List with AI Filter — find customers by describing "
                 + "them, e.g. by city, country, credit rating, revenue or last order.");
         DESTINATIONS.put("ai-ui/examples/nav-assistant", "Navigation-Assistant — chat that explains which view "
@@ -92,14 +95,21 @@ public class NavAssistantView extends VerticalLayout {
                 + "submit\"* — and I'll show you the right place.");
 
         var messageInput = new MessageInput(event -> send(event.getValue()));
-        messageInput.setWidthFull();
+        // Fills the rest of the row next to the examples button, without overflowing it.
+        messageInput.setMinWidth("0");
 
-        add(new PromptSuggestions(this::send,
-                        "I need to submit my hotel bill from Vienna",
-                        "Show me customers from Berlin",
-                        "How much did we spend on travel per month?",
-                        "Is \"Dinner\" a good enough description for my expense?"),
-                messageList, messageInput);
+        var examples = new ExamplesButton(ExamplesButton.fillInto(messageInput),
+                "I need to submit my hotel bill from Vienna",
+                "Show me customers from Berlin",
+                "How much did we spend on travel per month?",
+                "Is \"Dinner\" a good enough description for my expense?")
+                .openTo(PopoverPosition.TOP_START);
+        var inputRow = new HorizontalLayout(examples, messageInput);
+        inputRow.setWidthFull();
+        inputRow.setAlignItems(Alignment.CENTER);
+        inputRow.expand(messageInput);
+
+        add(messageList, inputRow);
     }
 
     private void send(String text) {

@@ -151,3 +151,45 @@
   gap: var(--vaadin-gap-s);
   font-weight: var(--aura-font-weight-medium);
 }
+
+/* Example descriptions in the compliance check: a popover with one button per example. */
+.example-descriptions {
+  max-width: 28rem;
+}
+
+.example-descriptions > span {
+  display: block;
+  margin: var(--vaadin-gap-s) 0 var(--vaadin-gap-xs);
+  color: var(--vaadin-text-color-secondary);
+  font-size: var(--aura-font-size-xs);
+  font-weight: var(--aura-font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.example-descriptions > span:first-child {
+  margin-top: 0;
+}
+
+.example-descriptions vaadin-button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.example-descriptions vaadin-button::part(label) {
+  white-space: normal;
+}
+
+/* A field label with a button next to it (compliance check: description + example light bulb),
+   styled like the field's own label and pulled close to the field below. */
+.field-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-xs);
+  margin-bottom: calc(-1 * var(--vaadin-gap-s));
+  color: var(--vaadin-input-field-label-color, var(--vaadin-text-color));
+  font-size: var(--vaadin-input-field-label-font-size, inherit);
+  font-weight: var(--vaadin-input-field-label-font-weight, 500);
+}

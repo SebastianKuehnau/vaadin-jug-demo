@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.compliance.services;
+package org.vaadin.demo.views.aiui.examples.compliance.services;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;

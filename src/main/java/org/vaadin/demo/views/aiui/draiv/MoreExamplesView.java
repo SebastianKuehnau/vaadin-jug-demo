@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.draiv;
+package org.vaadin.demo.views.aiui.draiv;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasStyle;

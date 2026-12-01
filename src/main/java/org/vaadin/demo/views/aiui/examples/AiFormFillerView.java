@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui;
+package org.vaadin.demo.views.aiui.examples;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.router.Menu;
@@ -31,7 +31,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.server.streams.UploadHandler;
-import org.vaadin.demo.views.aiui.services.LlmProviders;
+import org.vaadin.demo.views.aiui.shared.LlmProviders;
 import org.vaadin.demo.data.Expense;
 import org.vaadin.demo.repository.ExpenseRepository;
 

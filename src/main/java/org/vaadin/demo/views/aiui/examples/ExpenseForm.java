@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui;
+package org.vaadin.demo.views.aiui.examples;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasValue;

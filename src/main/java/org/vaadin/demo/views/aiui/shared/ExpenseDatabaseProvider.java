@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.services;
+package org.vaadin.demo.views.aiui.shared;
 
 import com.vaadin.flow.component.ai.common.QueryPage;
 import com.vaadin.flow.component.ai.provider.QueryExecutor;

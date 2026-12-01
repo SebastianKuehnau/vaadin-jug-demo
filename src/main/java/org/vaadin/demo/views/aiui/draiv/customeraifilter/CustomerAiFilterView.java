@@ -1,22 +1,24 @@
-package org.vaadin.demo.views.draiv.customeraifilter;
+package org.vaadin.demo.views.aiui.draiv.customeraifilter;
 
 import com.vaadin.draiv.ai.ui.AgentScope;
 import com.vaadin.draiv.ai.ui.AiGoalBar;
 import com.vaadin.draiv.ai.ui.UiAssistant;
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.details.Details;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.vaadin.demo.data.Customer;
 import org.vaadin.demo.repository.CustomerRepository;
-import org.vaadin.demo.views.draiv.customeraifilter.services.CustomerFilter;
-import org.vaadin.demo.views.draiv.customeraifilter.services.CustomerSpecifications;
+import org.vaadin.demo.views.aiui.shared.ExamplesButton;
+import org.vaadin.demo.views.aiui.draiv.customeraifilter.services.CustomerFilter;
+import org.vaadin.demo.views.aiui.draiv.customeraifilter.services.CustomerSpecifications;
 
 import java.text.NumberFormat;
 import java.util.Comparator;
@@ -68,6 +70,8 @@ public class CustomerAiFilterView extends VerticalLayout {
 
 
     private final Grid<Customer> grid = new Grid<>(Customer.class, false);
+    private final Details searchDetails = new Details();
+    private final Badge criteriaBadge = new Badge();
     private final CustomerRepository customerRepository;
     private final AiGoalBar aiBar ;
 
@@ -106,20 +110,40 @@ public class CustomerAiFilterView extends VerticalLayout {
         grid.setItems(customerRepository.findAll());
         grid.setSizeFull();
 
-        examplePrompts.forEach(p -> {
-            var promptButton = new Button(p, event -> {
-                searchForm.reset();
-                aiBar.getPromptField().setValue(p);
-            });
-            promptButton.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.SMALL);
-            add(promptButton);
-        });
+        var examples = new ExamplesButton(prompt -> {
+            searchForm.reset();
+            aiBar.getPromptField().setValue(prompt);
+        }, examplePrompts.toArray(String[]::new));
+        var aiRow = new HorizontalLayout(examples, aiBar);
+        aiRow.setWidthFull();
+        aiRow.setAlignItems(Alignment.CENTER);
+        aiRow.expand(aiBar);
+        // AiGoalBar has no HasSize API: let it shrink, so the row does not overflow the view.
+        aiBar.getElement().getStyle().set("min-width", "0");
 
-        add(aiBar, searchForm, grid);
+        // The search form is collapsed, so the grid gets the space; the summary shows what is set.
+        var summary = new HorizontalLayout(new Span("Search criteria"), criteriaBadge);
+        summary.setAlignItems(Alignment.CENTER);
+        summary.setSpacing(true);
+        searchDetails.setSummary(summary);
+        searchDetails.add(searchForm);
+        searchDetails.setWidthFull();
+        showCriteria(CustomerFilter.empty());
+
+        add(aiRow, searchDetails, grid);
     }
 
     private void applyFilter(CustomerFilter filter) {
         grid.setItems(customerRepository.findAll(CustomerSpecifications.matching(filter)));
+        showCriteria(filter);
+    }
+
+    /** The badge next to the collapsed search form: which criteria are set, or how to open it. */
+    private void showCriteria(CustomerFilter filter) {
+        var criteria = filter.activeCriteria();
+        criteriaBadge.setText(criteria.isEmpty() ? "none set, click to open"
+                : criteria.size() + " set: " + String.join(", ", criteria));
+        criteriaBadge.setThemeVariant(BadgeVariant.SUCCESS, !criteria.isEmpty());
     }
 
     private List<String> distinctCities() {

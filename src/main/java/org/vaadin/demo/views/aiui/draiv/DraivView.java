@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.draiv;
+package org.vaadin.demo.views.aiui.draiv;
 
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.router.BeforeEnterEvent;
@@ -6,7 +6,7 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import org.vaadin.demo.views.draiv.customeraifilter.CustomerAiFilterView;
+import org.vaadin.demo.views.aiui.draiv.customeraifilter.CustomerAiFilterView;
 
 /**
  * Menu group for the draiv demos: the views under {@code /ai-ui/draiv/...} are nested below this entry

@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.compliance.services;
+package org.vaadin.demo.views.aiui.examples.compliance.services;
 
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 

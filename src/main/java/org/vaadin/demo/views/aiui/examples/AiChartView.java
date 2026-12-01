@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui;
+package org.vaadin.demo.views.aiui.examples;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.router.Menu;
@@ -9,9 +9,11 @@ import com.vaadin.flow.component.ai.orchestrator.AiOrchestrator;
 import com.vaadin.flow.component.charts.Chart;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.messages.MessageInput;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import org.vaadin.demo.views.aiui.services.ExpenseDatabaseProvider;
-import org.vaadin.demo.views.aiui.services.LlmProviders;
+import org.vaadin.demo.views.aiui.shared.ExamplesButton;
+import org.vaadin.demo.views.aiui.shared.ExpenseDatabaseProvider;
+import org.vaadin.demo.views.aiui.shared.LlmProviders;
 
 import java.time.LocalDate;
 
@@ -52,7 +54,8 @@ public class AiChartView extends VerticalLayout {
         var aiNote = new Paragraph("Ask for a chart — the AI writes the queries and the chart configuration.");
         aiNote.addClassName("ai-note");
         var messageInput = new MessageInput();
-        messageInput.setWidthFull();
+        // Fills the rest of the row next to the examples button, without overflowing it.
+        messageInput.setMinWidth("0");
 
         var orchestrator = AiOrchestrator
                 .builder(llmProviders.create(), SYSTEM_PROMPT.formatted(LocalDate.now()))
@@ -64,11 +67,16 @@ public class AiChartView extends VerticalLayout {
                                 .orElse(event.getResponse())))))
                 .build();
 
-        add(new PromptSuggestions(orchestrator::prompt,
-                        "Monthly expenses as a column chart, stacked by category",
-                        "Share of each category as a pie chart",
-                        "Compare departments per quarter",
-                        "Make it a line chart and add a legend"),
-                messageInput, aiNote, chart);
+        var examples = new ExamplesButton(ExamplesButton.fillInto(messageInput),
+                "Monthly expenses as a column chart, stacked by category",
+                "Share of each category as a pie chart",
+                "Compare departments per quarter",
+                "Make it a line chart and add a legend");
+        var inputRow = new HorizontalLayout(examples, messageInput);
+        inputRow.setWidthFull();
+        inputRow.setAlignItems(Alignment.CENTER);
+        inputRow.expand(messageInput);
+
+        add(inputRow, aiNote, chart);
     }
 }

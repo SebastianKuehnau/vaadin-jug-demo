@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui;
+package org.vaadin.demo.views.aiui.examples;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.router.Menu;
@@ -13,6 +13,7 @@ import com.vaadin.flow.component.textfield.TextArea;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.vaadin.demo.data.Expense;
+import org.vaadin.demo.views.aiui.shared.ExamplesButton;
 
 import java.time.LocalDate;
 
@@ -50,11 +51,11 @@ public class FormFillerView extends FlexLayout {
         input.setMinRows(8);
         var fillButton = new Button("Fill form", _ -> fill());
         fillButton.addThemeVariants(ButtonVariant.PRIMARY);
-        var textColumn = new VerticalLayout(new H3("1. Text"), input, fillButton,
-                new PromptSuggestions(input::setValue,
-                        "Taxi from Vienna airport to the hotel on 12.11., 38,50 € incl. 10% VAT, paid cash",
-                        "Lunch with a customer at Figlmüller yesterday, 86 EUR on the company card",
-                        "Anna bought a JetBrains licence for 249 USD"));
+        var examples = new ExamplesButton(input::setValue,
+                "Taxi from Vienna airport to the hotel on 12.11., 38,50 € incl. 10% VAT, paid cash",
+                "Lunch with a customer at Figlmüller yesterday, 86 EUR on the company card",
+                "Anna bought a JetBrains licence for 249 USD");
+        var textColumn = new VerticalLayout(new H3("1. Text"), examples.labelRowFor(input), input, fillButton);
         textColumn.addClassName("receipt-column");
         textColumn.setWidth(null);
 
