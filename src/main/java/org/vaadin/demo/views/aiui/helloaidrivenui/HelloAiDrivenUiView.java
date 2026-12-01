@@ -1,93 +1,78 @@
 package org.vaadin.demo.views.aiui.helloaidrivenui;
 
-import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.UI;
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.TextArea;
-import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.tabs.Tab;
+import com.vaadin.flow.component.tabs.TabSheet;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.vaadin.demo.views.aiui.AiUiView;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.AsyncTab;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.JsonTab;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.NumberTab;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.StreamingTab;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.TextTab;
+import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.ToolCallingTab;
+import org.vaadin.demo.views.shared.sourcecode.HasSourceCode;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.stream.IntStream;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * The smallest possible AI-driven UI: the AI answers as text, as a number, or selects the value
- * in the UI itself through a tool. Switch between the variants in {@link #ask()}.
- * Variant 4 streams the answer token by token into the text area.
+ * The smallest possible AI-driven UI, one tab per way to call the AI: text, a Java type, in the
+ * background, through a tool, streamed, and as a JSON record. The selected tab is part of the URL
+ * ({@code /ai-ui/hello-ai-driven-ui/tools}); the source code panel shows the selected tab's code.
  */
-@Route("ai-ui/hello-ai-driven-ui")
+@Route("ai-ui/hello-ai-driven-ui/:tab?")
 @PageTitle("Hello AI-Driven UI (code)")
-@Menu(order = 2)
-public class HelloAiDrivenUiView extends VerticalLayout {
+@Menu(order = 2, parent = AiUiView.class)
+@StyleSheet("views/hello-ai-driven-ui.css")
+public class HelloAiDrivenUiView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {
 
-    private final TextField taskField = new TextField("Task");
-    private final TextField resultField = new TextField("Result");
-    private final ComboBox<Integer> resultCombo = new ComboBox<>("",
-            IntStream.rangeClosed(1, 100).boxed().toList());
-    private final TextArea resultArea = new TextArea("");
-    private final ChatClient chatClient;
+    private final TabSheet tabSheet = new TabSheet();
+    private final Map<String, Tab> tabs = new HashMap<>();
 
     public HelloAiDrivenUiView(OpenAiResponsesChatModel chatModel) {
-        chatClient = ChatClient.create(chatModel);
+        addTab("text", "1. Text", new TextTab(chatModel));
+        addTab("number", "2. Number", new NumberTab(chatModel));
+        addTab("async", "3. Async", new AsyncTab(chatModel));
+        addTab("tools", "4. Tool Calling", new ToolCallingTab(chatModel));
+        addTab("streaming", "5. Streaming", new StreamingTab(chatModel));
+        addTab("json", "6. JSON", new JsonTab(chatModel));
 
-        taskField.setValue("What is 7 times 6?");
-        taskField.setWidth("30em");
-        resultArea.setWidth("30em");
-        resultArea.setHeight("30em");
+        // Keep the URL and the source code panel in sync with the selected tab.
+        tabSheet.addSelectedChangeListener(event -> {
+            event.getSelectedTab().getId().ifPresent(id -> getUI().ifPresent(ui -> ui.getPage().getHistory()
+                    .replaceState(null, "ai-ui/hello-ai-driven-ui/" + id)));
+            HasSourceCode.sourceChanged(this);
+        });
 
-        var askButton = new Button("Ask AI", _ -> ask());
-        askButton.addThemeVariants(ButtonVariant.PRIMARY);
-        askButton.addClickShortcut(Key.ENTER);
-
-        var taskRow = new HorizontalLayout(taskField, askButton);
-        taskRow.setAlignItems(Alignment.BASELINE);
-
-        var resultRow = new HorizontalLayout(resultField, resultCombo, resultArea);
-        resultRow.setAlignItems(Alignment.BASELINE);
-
-        add(taskRow, resultRow);
+        tabSheet.setSizeFull();
+        setSizeFull();
+        add(tabSheet);
     }
 
-    private void ask() {
-        var SYSTEM_PROMPT = "calculate the user prompt";
+    private void addTab(String id, String title, Component content) {
+        var tab = new Tab(title);
+        // The id is the URL segment; set it before adding, TabSheet links the content by it.
+        tab.setId(id);
+        tabs.put(id, tabSheet.add(tab, content));
+    }
 
-        // 1. Answer as text
-        resultField.setValue(chatClient.prompt()
-                .system(SYSTEM_PROMPT)
-                .user(taskField.getValue())
-                .call().content());
+    @Override
+    public List<Class<?>> sourceClasses() {
+        return List.of(tabSheet.getSelectedTab().getId().map(tabs::get)
+                .map(tabSheet::getComponent).map(Object::getClass).orElse(getClass()));
+    }
 
-        // 2. Answer as number
-        var number = chatClient.prompt()
-                .system(SYSTEM_PROMPT)
-                .user(taskField.getValue())
-                .call()
-                .entity(Integer.class);
-        resultField.setValue(String.valueOf(number));
-        resultCombo.setValue(number);
-
-        // 3. The AI selects the value itself
-//        var ui = UI.getCurrent();
-//        CompletableFuture.supplyAsync(() -> chatClient.prompt().system(SYSTEM_PROMPT)
-//                        .user(taskField.getValue()).call().entity(Integer.class))
-//                .thenAccept(r -> ui.access(() -> {
-//                    resultField.setValue(String.valueOf(r));
-//                    resultCombo.setValue(r);
-//                }));
-
-        // 4. Stream the answer token by token
-//        var ui = UI.getCurrent();
-//        resultArea.clear();
-//        chatClient.prompt().user(taskField.getValue()).stream().content()
-//                .subscribe(token ->
-//                        ui.access(() -> resultArea.setValue(resultArea.getValue() + token)));
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        event.getRouteParameters().get("tab").map(tabs::get).ifPresent(tabSheet::setSelectedTab);
     }
 }

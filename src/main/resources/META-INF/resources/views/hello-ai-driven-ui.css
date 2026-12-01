@@ -1,0 +1,17 @@
+/* Hello AI-Driven UI (org.vaadin.demo.views.aiui.helloaidrivenui) — Aura theme */
+
+/* The one-sentence explanation of how a tab calls the LLM: a small, unobtrusive gray box. */
+.call-explanation {
+  margin: 0;
+  max-width: 40rem;
+  padding: var(--vaadin-padding-s) var(--vaadin-padding-m);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--vaadin-background-container);
+  color: var(--vaadin-text-color-secondary);
+  font-size: var(--aura-font-size-s);
+  line-height: 1.5;
+}
+
+.call-explanation code {
+  font-size: 0.95em;
+}
