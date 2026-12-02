@@ -1,5 +1,7 @@
 package org.vaadin.demo.views.nutshell.whatisvaadin;
 
+import org.vaadin.demo.views.nutshell.addvaadin.AddVaadinView;
+import org.vaadin.demo.views.shared.NextSlide;
 import com.vaadin.flow.component.HasStyle;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.html.Div;
@@ -39,7 +41,8 @@ public class WhatIsVaadinView extends Div {
                 feature("agent", "Agent ready",
                         "MCP server and skills give", "coding agents current Vaadin", "knowledge."),
                 styled(new Span("* HTML, CSS and JavaScript remain available when you need them."), "footnote"),
-                styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo")), "slide"));
+                NextSlide.linkTo(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"),
+                        AddVaadinView.class)), "slide"));
     }
 
     /** One feature: blue icon tile, label and a description whose lines break exactly as on the slide. */

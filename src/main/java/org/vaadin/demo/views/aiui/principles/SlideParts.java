@@ -1,5 +1,6 @@
 package org.vaadin.demo.views.aiui.principles;
 
+import org.vaadin.demo.views.shared.NextSlide;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasStyle;
 import com.vaadin.flow.component.html.Div;
@@ -13,11 +14,14 @@ final class SlideParts {
     private SlideParts() {
     }
 
-    /** The 16:9 slide with eyebrow, heading and Vaadin logo; {@code content} goes in between. */
-    static Div slide(String eyebrow, String heading, Component... content) {
+    /**
+     * The 16:9 slide with eyebrow, heading and Vaadin logo; {@code content} goes in between. The logo
+     * opens {@code next}.
+     */
+    static Div slide(Class<? extends Component> next, String eyebrow, String heading, Component... content) {
         var slide = styled(new Div(styled(new Span(eyebrow), "eyebrow"), new H1(heading)), "slide");
         slide.add(content);
-        slide.add(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"));
+        slide.add(NextSlide.linkTo(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"), next));
         return slide;
     }
 

@@ -30,7 +30,7 @@ public class HowDoesItConnectView extends Div {
                 styled(new Span("Koog · Kotlin"), "chip", "chip--koog"),
                 styled(new Span("one API, many models"), "framework-caption")), "framework");
 
-        add(slide("How does it connect?", "Connect your Vaadin app to an AI",
+        add(slide(StructuredOutputView.class, "How does it connect?", "Connect your Vaadin app to an AI",
                 box("box--app", "Vaadin app", "your Java code"),
                 arrow("arrow--right", "connect-arrow-1"),
                 arrow("arrow--left", "connect-arrow-2"),

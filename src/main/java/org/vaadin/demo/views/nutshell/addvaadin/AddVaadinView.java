@@ -1,5 +1,7 @@
 package org.vaadin.demo.views.nutshell.addvaadin;
 
+import org.vaadin.demo.views.nutshell.helloworld.HelloWorldView;
+import org.vaadin.demo.views.shared.NextSlide;
 import com.vaadin.flow.component.HasStyle;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.html.Div;
@@ -50,7 +52,8 @@ public class AddVaadinView extends Div {
                         "Vaadin Flow, the components", "and the Spring Boot integration"),
                 note(2, "card-2", "vaadin-dev",
                         "Dev tools like hot reload,", "optional: not in production"),
-                styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo")), "slide"));
+                NextSlide.linkTo(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"),
+                        HelloWorldView.class)), "slide"));
     }
 
     /** One line of XML, indented by four spaces per level. */

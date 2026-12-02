@@ -1,5 +1,7 @@
 package org.vaadin.demo.views.aiui.draiv;
 
+import org.vaadin.demo.views.takeaways.TakeawaysView;
+import org.vaadin.demo.views.shared.NextSlide;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasStyle;
 import com.vaadin.flow.component.dependency.StyleSheet;
@@ -37,7 +39,8 @@ public class MoreExamplesView extends Div {
                 styled(new Anchor(TALK_URL, "vaadin.com/vaadin-create-2026", AnchorTarget.BLANK), "talk-link")),
                 "text");
 
-        add(text, talkCard());
+        add(text, talkCard(), NextSlide.linkTo(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"),
+                TakeawaysView.class));
     }
 
     /** The talk as shown on vaadin.com/vaadin-create-2026. */

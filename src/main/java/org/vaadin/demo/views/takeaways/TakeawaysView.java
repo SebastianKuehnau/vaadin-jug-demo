@@ -1,5 +1,7 @@
 package org.vaadin.demo.views.takeaways;
 
+import org.vaadin.demo.views.thankyou.ThankYouView;
+import org.vaadin.demo.views.shared.NextSlide;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasStyle;
 import com.vaadin.flow.component.dependency.StyleSheet;
@@ -39,7 +41,8 @@ public class TakeawaysView extends Div {
                 card(3, null, "Be precise in rules and", "prompts"),
                 card(4, null, "Keep the UI responsive", "and show loading", "processes to the user"),
                 card(5, null, "Confirm before", "executing"),
-                styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo")), "slide"));
+                NextSlide.linkTo(styled(new Image("images/vaadin-logo-black.svg", "Vaadin"), "logo"),
+                        ThankYouView.class)), "slide"));
     }
 
     /** A takeaway card; the title lines break exactly as on the slide, whatever the font. */

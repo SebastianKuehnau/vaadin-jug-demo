@@ -154,3 +154,17 @@
   font-weight: 600;
   line-height: 1.6;
 }
+
+/* --- Vaadin logo, bottom right like on the other slides (opens the Takeaways) ---------- */
+
+.more-examples-view {
+  position: relative;
+}
+
+.more-examples-view .logo {
+  position: absolute;
+  right: clamp(1rem, 5vw, 4rem);
+  bottom: 2rem;
+  width: 6rem;
+  height: auto;
+}

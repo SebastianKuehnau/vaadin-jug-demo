@@ -4,3 +4,8 @@
 @import 'views/chat-view.css';
 @import 'views/data-grid-view.css';
 @import 'views/slow-grid-view.css';
+
+/* Slide logos that open the next slide (NextSlide). */
+.next-slide {
+  cursor: pointer;
+}

@@ -23,7 +23,7 @@ public class StructuredOutputView extends Div {
     public StructuredOutputView() {
         addClassNames("ai-principles-view", "structured-slide");
 
-        add(slide("How does AI talk to Vaadin?", "The AI returns data",
+        add(slide(ToolCallingView.class, "How does AI talk to Vaadin?", "The AI returns data",
                 section("Structured output", "one round trip, large messages"),
                 box("box--app", "Vaadin app", "validates the JSON, updates", "the UI"),
                 box("box--llm", "LLM", "answers once"),
