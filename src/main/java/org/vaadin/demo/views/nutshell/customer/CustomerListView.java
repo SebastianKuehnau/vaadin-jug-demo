@@ -76,6 +76,11 @@ public class CustomerListView extends VerticalLayout implements BeforeEnterObser
     }
 
     @Override
+    public boolean sourceButtonAlwaysVisible() {
+        return true;
+    }
+
+    @Override
     public List<Class<?>> sourceClasses() {
         return tabSheet.getSelectedTab().getId().map(sources::get).orElse(List.of());
     }

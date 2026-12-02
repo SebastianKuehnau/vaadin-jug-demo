@@ -66,6 +66,11 @@ public class HelloAiDrivenUiView extends VerticalLayout implements BeforeEnterOb
     }
 
     @Override
+    public boolean sourceButtonAlwaysVisible() {
+        return true;
+    }
+
+    @Override
     public List<Class<?>> sourceClasses() {
         return List.of(tabSheet.getSelectedTab().getId().map(tabs::get)
                 .map(tabSheet::getComponent).map(Object::getClass).orElse(getClass()));

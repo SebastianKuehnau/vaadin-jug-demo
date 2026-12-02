@@ -17,6 +17,15 @@ public interface HasSourceCode {
         return List.of(getClass());
     }
 
+    /**
+     * Whether the code button stays visible while the side menu is open (trial, so far Customer List
+     * and Hello AI-Driven UI): opening the source closes the menu, opening the menu closes the source,
+     * and the panel's close button brings the menu back.
+     */
+    default boolean sourceButtonAlwaysVisible() {
+        return false;
+    }
+
     /** Tells MainLayout that {@link #sourceClasses()} changed, e.g. after switching a tab. */
     static void sourceChanged(Component view) {
         ComponentUtil.fireEvent(view, new SourceChangedEvent(view));

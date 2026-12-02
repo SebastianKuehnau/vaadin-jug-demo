@@ -45,7 +45,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
      * adjustable with the splitter. See source-code.css.
      */
     private final Div viewArea = new Div();
-    private final SourceCodePanel sourcePanel = new SourceCodePanel(this::closeSource);
+    private final SourceCodePanel sourcePanel = new SourceCodePanel(this::closeSourceAndShowMenu);
     private final SplitLayout split = new SplitLayout(viewArea, sourcePanel);
     private final Button sourceButton = new Button(new SvgIcon(LineAwesomeIconUrl.CODE_SOLID), _ -> openSource());
     /** Width of the source panel in percent, kept when the user drags the splitter. */
@@ -141,14 +141,26 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
         var sourceClasses = content instanceof HasSourceCode view ? view.sourceClasses() : List.<Class<?>>of();
         sourcePanel.show(sourceClasses);
         sourceButton.setVisible(!sourceClasses.isEmpty());
+        sourceButton.setClassName("source-button--always",
+                content instanceof HasSourceCode view && view.sourceButtonAlwaysVisible());
         sourcePanel.scrollToFocus();
     }
 
     private void openSource() {
+        // Source and side menu take turns (the menu listener above closes the source again).
+        setDrawerOpened(false);
         split.setSplitterPosition(100 - sourceWidth);
         split.removeClassName("content-split--closed");
         sourceButton.addClassName("source-button--hidden");
         sourcePanel.scrollToFocus();
+    }
+
+    /** The panel's close button: in the always-visible mode the side menu comes back. */
+    private void closeSourceAndShowMenu() {
+        closeSource();
+        if (currentView instanceof HasSourceCode view && view.sourceButtonAlwaysVisible()) {
+            setDrawerOpened(true);
+        }
     }
 
     private void closeSource() {
