@@ -31,7 +31,7 @@ import java.util.Map;
  */
 @Route("ai-ui/hello-ai-driven-ui/:tab?")
 @PageTitle("Hello AI-Driven UI (code)")
-@Menu(order = 2, parent = AiUiView.class)
+@Menu(order = 4, parent = AiUiView.class)
 @StyleSheet("views/hello-ai-driven-ui.css")
 public class HelloAiDrivenUiView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {
 

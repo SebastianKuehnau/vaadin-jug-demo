@@ -6,7 +6,7 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import org.vaadin.demo.views.aiui.callaiprinciples.CallAiPrinciplesView;
+import org.vaadin.demo.views.aiui.principles.HowDoesItConnectView;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 /**
@@ -21,6 +21,6 @@ public class AiUiView extends Div implements BeforeEnterObserver {
 
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
-        event.forwardTo(CallAiPrinciplesView.class);
+        event.forwardTo(HowDoesItConnectView.class);
     }
 }

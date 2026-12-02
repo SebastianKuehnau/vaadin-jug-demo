@@ -1,0 +1,382 @@
+/* The three principle slides of the talk (org.vaadin.demo.views.aiui.principles): How does it connect?,
+   Structured output, Tool calling. Built like the Takeaways slide: 16:9, every position and size in cqw
+   (1% of the slide width, i.e. 91440 EMU in Google Slides), taken from the slides. So the layout and
+   the line breaks stay the same at any window size. Fixed slide colors on purpose. */
+
+.ai-principles-view {
+  --slide-blue: #0968f6;
+  --slide-black: #0f0f0f;
+  --slide-text: #121a24;
+  --slide-muted: #2a323d;
+  --slide-light: #f1f5fb;
+  --slide-arrow: #8a94a6;
+  --slide-mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: white;
+  container-type: size;
+}
+
+.ai-principles-view .slide {
+  position: relative;
+  /* As large as possible while keeping 16:9 inside the view. */
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  color: var(--slide-text);
+  font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
+}
+
+.ai-principles-view .slide,
+.ai-principles-view .slide * {
+  box-sizing: border-box;
+}
+
+.ai-principles-view .slide > *,
+.ai-principles-view .card > *,
+.ai-principles-view .framework > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* Fixed line breaks (one span per line), like on the slides. */
+.ai-principles-view .lines > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* --- Heading, section line, logo ------------------------------------------------------------ */
+
+.ai-principles-view .eyebrow {
+  left: 8.33cqw;
+  top: 5.8cqw;
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.389cqw;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ai-principles-view h1 {
+  left: 8.33cqw;
+  top: 8.42cqw;
+  color: var(--slide-text);
+  font-size: 3.889cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ai-principles-view .section {
+  left: 8.36cqw;
+  top: 15cqw;
+  color: var(--slide-muted);
+  font-size: 1.528cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Keeps the wide gaps around the "·". */
+.ai-principles-view .section > span:last-child {
+  white-space: pre;
+}
+
+.ai-principles-view .section-name {
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ai-principles-view .logo {
+  left: 88.1cqw;
+  top: 51.28cqw;
+  width: 7.1cqw;
+  height: auto;
+}
+
+/* --- Boxes: Vaadin app and LLM -------------------------------------------------------------- */
+
+.ai-principles-view .box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  font-size: 1.389cqw;
+  line-height: 1.25;
+}
+
+.ai-principles-view .box-title {
+  font-size: 1.944cqw;
+  font-weight: 700;
+}
+
+.ai-principles-view .box--app {
+  background: var(--slide-blue);
+}
+
+.ai-principles-view .box--llm {
+  background: var(--slide-black);
+}
+
+/* Structured output and tool calling: the same two large boxes. */
+.structured-slide .box,
+.tools-slide .box {
+  top: 17.778cqw;
+  width: 23.612cqw;
+  height: 24.606cqw;
+  border-radius: 4cqw;
+}
+
+.structured-slide .box--app,
+.tools-slide .box--app { left: 8.333cqw; }
+
+.structured-slide .box--llm,
+.tools-slide .box--llm { left: 69.444cqw; }
+
+/* --- Arrows: a line plus a head, both growing with the weight --w (like in Google Slides) ---- */
+
+.ai-principles-view .arrow {
+  --w: 0.278cqw;
+  --head: calc(var(--w) * 6.3);
+  height: calc(var(--w) * 4.5);
+  transform: translateY(-50%);
+  color: var(--slide-arrow);
+}
+
+.ai-principles-view .arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: calc(var(--head) - 1px);
+  height: var(--w);
+  transform: translateY(-50%);
+  background: currentColor;
+}
+
+.ai-principles-view .arrow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--head);
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ai-principles-view .arrow--left {
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.ai-principles-view .arrow-label {
+  left: 32.778cqw;
+  width: 35.833cqw;
+  color: var(--slide-text);
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --- Slide: How does it connect? ------------------------------------------------------------ */
+
+.connect-slide .box {
+  top: 15.748cqw;
+  width: 17.498cqw;
+  height: 12.577cqw;
+  border-radius: 2.1cqw;
+}
+
+.connect-slide .box--app { left: 8.333cqw; }
+.connect-slide .box--llm { left: 74.169cqw; }
+.connect-slide .box--app .lines { color: #cfe0fd; }
+.connect-slide .box--llm .lines { color: #b8bfca; }
+
+.connect-slide .arrow { width: 4.374cqw; }
+.connect-slide .connect-arrow-1 { left: 26.378cqw; top: 20.451cqw; }
+.connect-slide .connect-arrow-2 { left: 26.378cqw; top: 23.622cqw; }
+.connect-slide .connect-arrow-3 { left: 69.226cqw; top: 20.451cqw; }
+.connect-slide .connect-arrow-4 { left: 69.226cqw; top: 23.622cqw; }
+
+.connect-slide .framework {
+  left: 31.299cqw;
+  top: 15.748cqw;
+  width: 37.379cqw;
+  height: 12.577cqw;
+  border-radius: 2.1cqw;
+  background: var(--slide-light);
+}
+
+.connect-slide .framework-label,
+.connect-slide .framework-caption {
+  left: 0;
+  width: 100%;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.connect-slide .framework-label {
+  top: 1.3cqw;
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.25cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.connect-slide .framework-caption {
+  top: 9.2cqw;
+  color: var(--slide-muted);
+  font-size: 1.389cqw;
+}
+
+/* Framework chips, one color each. */
+.connect-slide .chip {
+  top: 4.703cqw;
+  height: 3.281cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55cqw;
+  color: white;
+  font-size: 1.389cqw;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.connect-slide .chip--spring { left: 1.137cqw; width: 10.389cqw; background: #6db33f; }
+.connect-slide .chip--langchain4j { left: 12.402cqw; width: 11.483cqw; background: #1c7c74; }
+.connect-slide .chip--koog { left: 24.76cqw; width: 11.483cqw; background: #7f52ff; }
+
+/* The two approaches as cards, like on the Takeaways slide. */
+.connect-slide .card {
+  top: 31.168cqw;
+  width: 41.01cqw;
+  height: 18.045cqw;
+  border-radius: 2.6cqw;
+  background: var(--slide-light);
+}
+
+.connect-slide .card-1 { left: 8.333cqw; }
+.connect-slide .card-2 { left: 50.656cqw; }
+
+.connect-slide .bar {
+  left: 1.944cqw;
+  top: 1.667cqw;
+  width: 2.779cqw;
+  height: 0.417cqw;
+  background: var(--slide-blue);
+}
+
+.connect-slide .number {
+  left: 1.972cqw;
+  top: 2.72cqw;
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.667cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.connect-slide .card-title {
+  left: 1.972cqw;
+  top: 6.5cqw;
+  font-size: 1.944cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.connect-slide .card-text {
+  left: 1.972cqw;
+  top: 10.3cqw;
+  color: var(--slide-muted);
+  font-size: 1.528cqw;
+  line-height: 1.25;
+}
+
+.connect-slide .card-approach {
+  left: 1.972cqw;
+  top: 15cqw;
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.389cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- Slide: Structured output -------------------------------------------------------------- */
+
+.structured-slide .arrow { left: 32.778cqw; width: 35.833cqw; }
+.structured-slide .so-arrow-1 { --w: 0.694cqw; top: 21.325cqw; }
+.structured-slide .so-arrow-2 { --w: 0.833cqw; top: 40.464cqw; }
+
+.structured-slide .arrow-label { font-size: 1.528cqw; }
+.structured-slide .so-label-1 { top: 18.6cqw; }
+.structured-slide .so-label-2 { top: 42.4cqw; }
+
+.structured-slide .arrow-label-small {
+  display: block;
+  font-size: 1.25cqw;
+  white-space: pre;
+}
+
+/* Where the JSON schema lives: A in the prompt text, B as an API parameter. */
+.structured-slide .variant {
+  left: 32.778cqw;
+  width: 35.833cqw;
+  height: 5.249cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1cqw;
+  border-radius: 0.87cqw;
+  background: var(--slide-light);
+  color: var(--slide-muted);
+  font-size: 1.389cqw;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.structured-slide .so-variant-a { top: 25.098cqw; }
+.structured-slide .so-variant-b { top: 31.441cqw; }
+
+.structured-slide .variant-label {
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.25cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* --- Slide: Tool calling ------------------------------------------------------------------- */
+
+/* Six steps, 3.937cqw apart; the arrows get heavier as the conversation grows. */
+.tools-slide .arrow { left: 32.778cqw; width: 35.833cqw; }
+.tools-slide .arrow-label { font-size: 1.25cqw; }
+
+.tools-slide .arrow.tc-step-1 { --w: 0.174cqw; top: 21.386cqw; }
+.tools-slide .arrow.tc-step-2 { --w: 0.208cqw; top: 25.323cqw; }
+.tools-slide .arrow.tc-step-3 { --w: 0.208cqw; top: 29.26cqw; }
+.tools-slide .arrow.tc-step-4 { --w: 0.417cqw; top: 33.197cqw; }
+.tools-slide .arrow.tc-step-5 { --w: 0.417cqw; top: 37.134cqw; }
+.tools-slide .arrow.tc-step-6 { --w: 0.417cqw; top: 41.071cqw; color: var(--slide-blue); }
+
+.tools-slide .arrow-label.tc-step-1 { top: 19.74cqw; }
+.tools-slide .arrow-label.tc-step-2 { top: 23.67cqw; }
+.tools-slide .arrow-label.tc-step-3 { top: 27.61cqw; }
+.tools-slide .arrow-label.tc-step-4 { top: 31.55cqw; }
+.tools-slide .arrow-label.tc-step-5 { top: 35.48cqw; }
+.tools-slide .arrow-label.tc-step-6 { top: 39.42cqw; color: var(--slide-blue); font-weight: 700; }
