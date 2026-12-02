@@ -65,7 +65,7 @@ public class CustomerAiFilterView extends VerticalLayout {
             "from Berlin and Hamburg",
             "aus München und Köln",
             "solvente Kunden aus Berlin",
-            "ordered last month"
+            "ordered last quarter"
     );
 
 
