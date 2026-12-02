@@ -15,7 +15,7 @@ import org.vaadin.demo.views.shared.sourcecode.HasSourceCode;
 @Route("vaadin-in-a-nutshell/hello-world")
 // Also the start page of the app.
 @RouteAlias("")
-@Menu(order = 1)
+@Menu(order = 2)
 public class HelloWorldView extends HorizontalLayout implements HasSourceCode {
 
     private TextField name;

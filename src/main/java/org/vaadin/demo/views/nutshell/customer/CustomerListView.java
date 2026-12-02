@@ -33,7 +33,7 @@ import java.util.Map;
  * part of the URL ({@code /vaadin-in-a-nutshell/customer-list/lazy}), so every step can be
  * deep-linked during the talk.
  */
-@Menu(order = 2, parent = NutshellView.class)
+@Menu(order = 3, parent = NutshellView.class)
 @PageTitle("Customer List")
 @Route("vaadin-in-a-nutshell/customer-list/:tab?")
 public class CustomerListView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {

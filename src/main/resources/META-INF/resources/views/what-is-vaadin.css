@@ -1,0 +1,141 @@
+/* What is Vaadin? view (org.vaadin.demo.views.nutshell.whatisvaadin) — slide 4 of the talk.
+   Built like the Takeaways slide: 16:9, every position and size in cqw (1% of the slide width,
+   i.e. 91440 EMU in Google Slides), taken from the slide. Fixed slide colors on purpose. */
+
+.what-is-vaadin-view {
+  --slide-blue: #0968f6;
+  --slide-text: #121a24;
+  --slide-muted: #2a323d;
+  --slide-footnote: #6b7280;
+  --slide-mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: white;
+  container-type: size;
+}
+
+.what-is-vaadin-view .slide {
+  position: relative;
+  /* As large as possible while keeping 16:9 inside the view. */
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  color: var(--slide-text);
+  font-family: Inter, var(--aura-font-family, system-ui), sans-serif;
+}
+
+.what-is-vaadin-view .slide,
+.what-is-vaadin-view .slide * {
+  box-sizing: border-box;
+}
+
+.what-is-vaadin-view .slide > *,
+.what-is-vaadin-view .feature > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* --- Heading --------------------------------------------------------------------------- */
+
+.what-is-vaadin-view .eyebrow {
+  left: 8.13cqw;
+  top: 5.3cqw;
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.389cqw;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.what-is-vaadin-view h1 {
+  left: 8.13cqw;
+  top: 7.6cqw;
+  color: var(--slide-text);
+  font-size: 3.889cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* --- Features: 3 columns × 2 rows ------------------------------------------------------- */
+
+.what-is-vaadin-view .feature {
+  width: 27cqw;
+  height: 16cqw;
+}
+
+/* Columns at 7.917 / 37.5 / 67.083cqw, rows at 15.833 / 33.889cqw (the icon tiles). */
+.what-is-vaadin-view .feature--components { left: 7.917cqw; top: 15.833cqw; }
+.what-is-vaadin-view .feature--web-stack { left: 37.5cqw; top: 15.833cqw; }
+.what-is-vaadin-view .feature--java-only { left: 67.083cqw; top: 15.833cqw; }
+.what-is-vaadin-view .feature--secure { left: 7.917cqw; top: 33.889cqw; }
+.what-is-vaadin-view .feature--ecosystem { left: 37.5cqw; top: 33.889cqw; }
+.what-is-vaadin-view .feature--agent { left: 67.083cqw; top: 33.889cqw; }
+
+.what-is-vaadin-view .icon {
+  left: 0;
+  top: 0;
+  width: 3.888cqw;
+  height: 3.888cqw;
+  border-radius: 0.65cqw;
+  background: var(--slide-blue);
+}
+
+.what-is-vaadin-view .icon img {
+  position: absolute;
+  left: 0.694cqw;
+  top: 0.694cqw;
+  width: 2.5cqw;
+  height: 2.5cqw;
+}
+
+.what-is-vaadin-view .label {
+  left: 4.69cqw;
+  top: 1.944cqw;
+  transform: translateY(-50%);
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 1.528cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.what-is-vaadin-view .text {
+  left: 0;
+  top: 4.55cqw;
+  color: var(--slide-muted);
+  font-size: 1.806cqw;
+  line-height: 1.32;
+}
+
+/* Fixed line breaks (one span per line), like on the slide. */
+.what-is-vaadin-view .text > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* --- Footnote and Vaadin logo ----------------------------------------------------------- */
+
+.what-is-vaadin-view .footnote {
+  left: 7.94cqw;
+  top: 50.9cqw;
+  color: var(--slide-footnote);
+  font-size: 1.389cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.what-is-vaadin-view .logo {
+  left: 88.1cqw;
+  top: 51.28cqw;
+  width: 7.1cqw;
+  height: auto;
+}
