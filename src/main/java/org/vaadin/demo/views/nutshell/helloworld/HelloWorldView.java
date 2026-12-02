@@ -9,14 +9,14 @@ import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
-import org.vaadin.demo.views.shared.sourcecode.HasSourceCode;
+import org.vaadin.demo.views.shared.sourcecode.SourceCodeCard;
 
 @PageTitle("Hello World")
 @Route("vaadin-in-a-nutshell/hello-world")
 // Also the start page of the app.
 @RouteAlias("")
 @Menu(order = 2)
-public class HelloWorldView extends HorizontalLayout implements HasSourceCode {
+public class HelloWorldView extends HorizontalLayout {
 
     private TextField name;
     private Button sayHello;
@@ -29,9 +29,10 @@ public class HelloWorldView extends HorizontalLayout implements HasSourceCode {
         });
         sayHello.addClickShortcut(Key.ENTER);
 
-        setVerticalComponentAlignment(Alignment.BASELINE, name, sayHello);
+        setAlignItems(Alignment.BASELINE);
         setPadding(true);
 
         add(name, sayHello);
+        add(new SourceCodeCard(HelloWorldView.class)); // hide
     }
 }

@@ -163,3 +163,42 @@ vaadin-app-layout[drawer-opened] .source-button,
 .source-code .tok-declaration { color: var(--code-declaration); }
 .source-code .tok-call { color: var(--code-call); }
 .source-code .tok-class { color: var(--code-class); }
+
+/* --- Source code card (SourceCodeCard): the source right on the page, always Vaadin Dark ---- */
+
+.source-card {
+  --code-background: #000000;
+  --code-header-background: #1e1f22;
+  --code-border: #313438;
+  --code-text: #bcbec4;
+  --code-header-text: #bcbec4;
+  --code-line-number: #4b5059;
+  --code-keyword: #7dcfff;
+  --code-string: #0adcc3;
+  --code-number: #0adcc3;
+  --code-comment: #414247;
+  --code-annotation: #2e9bdb;
+  --code-field: #d39af7;
+  --code-declaration: #7aa2f7;
+  --code-call: #7a7e85;
+  --code-class: #bcbec4;
+
+  /* Right-aligned next to the view's components, with its own height. */
+  align-self: flex-start;
+  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: var(--vaadin-radius-l, 12px);
+  background: var(--code-background);
+  box-shadow: var(--aura-shadow-m);
+}
+
+.source-card__header {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--code-border);
+  background: var(--code-header-background);
+  color: var(--code-header-text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}

@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 /** Turns Java source into HTML highlighted like IntelliJ IDEA; the colors (Vaadin color schemes) live in source-code.css. */
 final class JavaSourceHighlighter {
@@ -20,6 +19,9 @@ final class JavaSourceHighlighter {
 
     /** Marks the interesting line of a file, see {@link #render(String)}. */
     private static final Pattern FOCUS_MARKER = Pattern.compile("\\s*//\\s*focus\\s*$");
+
+    /** Marks a line that is left out completely (e.g. the code that shows the source itself). */
+    private static final Pattern HIDE_MARKER = Pattern.compile("//\\s*hide\\s*$");
 
     private static final Set<String> KEYWORDS = Set.of("abstract", "boolean", "break", "byte", "case", "catch",
             "char", "class", "continue", "default", "do", "double", "else", "enum", "extends", "final", "finally",
@@ -57,7 +59,10 @@ final class JavaSourceHighlighter {
         }
     }
 
-    /** The source as highlighted HTML with line numbers; package and imports are left out. */
+    /**
+     * The source as highlighted HTML with line numbers; package and imports are left out, as are lines
+     * ending in "// hide". The line numbers are those of the file (counted on without hidden lines).
+     */
     static String render(String source) {
         // Skip package, imports and the blank lines between them; keep the IDE's line numbers.
         var lines = source.stripTrailing().lines().toList();
@@ -65,7 +70,12 @@ final class JavaSourceHighlighter {
         while (first < lines.size() && lines.get(first).matches("\\s*(package .*|import .*)?")) {
             first++;
         }
-        var shown = new ArrayList<>(lines.subList(first, lines.size()));
+        var shown = new ArrayList<String>();
+        for (var line : lines.subList(first, lines.size())) {
+            if (!HIDE_MARKER.matcher(line).find()) {
+                shown.add(line);
+            }
+        }
 
         // A trailing "// focus" marks the line the panel jumps to; the marker itself is not shown.
         int focus = -1;
@@ -81,12 +91,13 @@ final class JavaSourceHighlighter {
         if (focus >= 0) {
             code = insertAtLine(code, focus, "<span class=\"source-focus-anchor\"></span>");
         }
-        int focusNumber = focus >= 0 ? first + focus + 1 : -1;
-        String lineNumbers = IntStream.rangeClosed(first + 1, lines.size())
-                .mapToObj(n -> n == focusNumber
-                        ? "<span class=\"source-focus-line\">" + n + "</span>" : Integer.toString(n))
-                .collect(Collectors.joining("\n"));
-        return "<div class=\"source-code\"><pre class=\"source-code__gutter\">" + lineNumbers
+        var lineNumbers = new ArrayList<String>();
+        for (int i = 0; i < shown.size(); i++) {
+            int number = first + i + 1;
+            lineNumbers.add(i == focus
+                    ? "<span class=\"source-focus-line\">" + number + "</span>" : Integer.toString(number));
+        }
+        return "<div class=\"source-code\"><pre class=\"source-code__gutter\">" + String.join("\n", lineNumbers)
                 + "</pre><pre class=\"source-code__code\">" + code + "</pre></div>";
     }
 
