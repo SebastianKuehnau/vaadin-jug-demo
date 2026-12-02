@@ -1,5 +1,6 @@
 package org.vaadin.demo.views.aiui.examples.compliance.services;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.springframework.stereotype.Service;
@@ -7,6 +8,7 @@ import org.vaadin.demo.data.ExpenseCategory;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -14,7 +16,7 @@ import java.util.stream.Collectors;
  * Spring AI structured output. Synchronous — call it off the UI thread.
  */
 @Service
-public class ComplianceService {
+public class ComplianceAgent {
 
     private static final String SYSTEM_PROMPT = """
             You are the expense compliance checker of a software company.
@@ -30,9 +32,35 @@ public class ComplianceService {
             %s
             """;
 
+    /**
+     * Structured answer of the compliance check: Spring AI derives a JSON schema from this record
+     * (including the descriptions), the model answers in that shape and Spring AI maps it back.
+     */
+    public record ComplianceResult(
+            @JsonPropertyDescription("true if the description satisfies every rule") boolean compliant,
+            @JsonPropertyDescription("one entry per violated rule, empty if compliant") List<Violation> violations) {
+
+        public record Violation(
+                @JsonPropertyDescription("the id of the violated rule") String ruleId,
+                @JsonPropertyDescription("short, friendly explanation for the employee") String message) {
+        }
+
+        public ComplianceResult {
+            violations = violations == null ? List.of() : violations;
+        }
+
+        public List<String> violatedRuleIds() {
+            return violations.stream().map(Violation::ruleId).toList();
+        }
+
+        public String messages() {
+            return violations.stream().map(Violation::message).collect(Collectors.joining(" "));
+        }
+    }
+
     private final ChatClient chatClient;
 
-    public ComplianceService(OpenAiResponsesChatModel chatModel) {
+    public ComplianceAgent(OpenAiResponsesChatModel chatModel) {
         var rules = ComplianceRule.RULES.stream()
                 .map(rule -> "- " + rule.id() + " (" + rule.title() + "): " + rule.text())
                 .collect(Collectors.joining("\n"));

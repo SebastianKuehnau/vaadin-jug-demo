@@ -18,7 +18,7 @@ import org.vaadin.demo.data.PaymentMethod;
 import org.vaadin.demo.repository.ExpenseRepository;
 import org.vaadin.demo.views.aiui.shared.ExamplesButton;
 import org.vaadin.demo.views.aiui.examples.ExpenseForm;
-import org.vaadin.demo.views.aiui.examples.compliance.services.ComplianceService;
+import org.vaadin.demo.views.aiui.examples.compliance.services.ComplianceAgent;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -42,11 +42,11 @@ public class ComplianceView extends FlexLayout {
     /** The AI only advises: despite a warning, the user can still decide to save. */
     private final Button saveAnywayButton = new Button("Save anyway", _ -> save(true));
 
-    private final ComplianceService complianceService;
+    private final ComplianceAgent complianceAgent;
     private final ExpenseRepository expenseRepository;
 
-    public ComplianceView(ComplianceService complianceService, ExpenseRepository expenseRepository) {
-        this.complianceService = complianceService;
+    public ComplianceView(ComplianceAgent complianceAgent, ExpenseRepository expenseRepository) {
+        this.complianceAgent = complianceAgent;
         this.expenseRepository = expenseRepository;
         addClassName("compliance-view");
         setFlexWrap(FlexWrap.WRAP);
@@ -94,7 +94,7 @@ public class ComplianceView extends FlexLayout {
     }
 
     private void check() {
-        var result = complianceService.check(form.description().getValue(), form.category().getValue(),
+        var result = complianceAgent.check(form.description().getValue(), form.category().getValue(),
                 form.amount().getValue(), form.expenseDate().getValue());
 
         form.description().setInvalid(!result.compliant());
