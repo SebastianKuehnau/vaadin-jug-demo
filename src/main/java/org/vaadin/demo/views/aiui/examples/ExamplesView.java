@@ -13,7 +13,7 @@ import com.vaadin.flow.router.Route;
  * to the first one.
  */
 @Route("ai-ui/examples")
-@PageTitle("Examples")
+@PageTitle("Better UX Examples")
 @Menu(order = 6)
 public class ExamplesView extends Div implements BeforeEnterObserver {
 
