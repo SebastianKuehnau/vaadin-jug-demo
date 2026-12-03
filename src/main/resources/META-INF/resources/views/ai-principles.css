@@ -254,8 +254,8 @@
   white-space: nowrap;
 }
 
-.connect-slide .chip--spring { left: 1.137cqw; width: 10.389cqw; background: #6db33f; }
-.connect-slide .chip--langchain4j { left: 12.402cqw; width: 11.483cqw; background: #1c7c74; }
+.connect-slide .chip--spring { left: 1.137cqw; width: 10.389cqw; background: #02aff8; }
+.connect-slide .chip--langchain4j { left: 12.402cqw; width: 11.483cqw; background: #0bb59a; }
 .connect-slide .chip--koog { left: 24.76cqw; width: 11.483cqw; background: #7f52ff; }
 
 /* The two approaches as cards, like on the Takeaways slide. */
@@ -313,7 +313,6 @@
   font-size: 1.389cqw;
   font-weight: 700;
   line-height: 1.2;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 

@@ -28,9 +28,9 @@ public class HowDoesItConnectView extends Div {
                 styled(new Span("Spring AI"), "chip", "chip--spring"),
                 styled(new Span("LangChain4j"), "chip", "chip--langchain4j"),
                 styled(new Span("Koog · Kotlin"), "chip", "chip--koog"),
-                styled(new Span("one API, many models"), "framework-caption")), "framework");
+                styled(new Span("Same principle, different API"), "framework-caption")), "framework");
 
-        add(slide(StructuredOutputView.class, "How does it connect?", "Connect your Vaadin app to an AI",
+        add(slide(StructuredOutputView.class, "Framework & approaches", "Connect your Vaadin app to an AI",
                 box("box--app", "Vaadin app", "your Java code"),
                 arrow("arrow--right", "connect-arrow-1"),
                 arrow("arrow--left", "connect-arrow-2"),
@@ -38,9 +38,9 @@ public class HowDoesItConnectView extends Div {
                 arrow("arrow--right", "connect-arrow-3"),
                 arrow("arrow--left", "connect-arrow-4"),
                 box("box--llm", "LLM", "OpenAI, Claude,", "Ollama, …"),
-                card(1, "Ask & get a result", "→ structured output",
+                card(1, "Ask & get a result", "→ STRUCTURED OUTPUT",
                         "You ask, the AI returns a concrete result", "(text, number, JSON). Your code acts on it."),
-                card(2, "Let the AI decide", "→ tool calling (@Tool)",
+                card(2, "Let the AI decide", "→ TOOL CALLING (@Tool)",
                         "You describe what the app can do, the AI", "picks which methods to call on its own.")));
     }
 
