@@ -111,6 +111,9 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
                 ? new SideNavItem(entry.title(), entry.path(), new SvgIcon(entry.icon()))
                 : new SideNavItem(entry.title(), entry.path());
         entry.children().forEach(child -> item.addItem(toItem(child)));
+        // Views with tabs put the tab into the URL (/customer-list/lazy): keep their item highlighted.
+        // Only leaves, so a group entry (/ai-ui) is not highlighted along with its sub-views.
+        item.setMatchNested(entry.children().isEmpty());
         return item;
     }
 
