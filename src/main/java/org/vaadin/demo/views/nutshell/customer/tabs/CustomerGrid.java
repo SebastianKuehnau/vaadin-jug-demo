@@ -17,19 +17,22 @@ import java.util.function.Function;
 /**
  * A formatted customer grid — chosen columns with headers, formatted dates and revenue, colored
  * badges and dimmed inactive customers. Each column sorts in memory (comparator) and lazily in the
- * database (sort property).
+ * database (by its key, which is the Customer property).
  */
 @StyleSheet("views/customer-grid.css")
 public class CustomerGrid extends Grid<Customer> {
 
-    public static final String COMPANY = "company";
-    public static final String CONTACT = "contact";
-    public static final String LOCATION = "location";
+    // Column keys = Customer properties: lazy sorting sends the key of the sorted column to the
+    // database, so setSortable(true) is all a column needs.
+    public static final String COMPANY = "companyName";
+    public static final String CONTACT = "contactName";
+    public static final String LOCATION = "address.country";
     public static final String CUSTOMER_SINCE = "customerSince";
-    public static final String LAST_ORDER = "lastOrder";
-    public static final String REVENUE = "revenue";
-    public static final String CREDIT_RATING = "creditRating";
-    public static final String STATUS = "status";
+    public static final String LAST_ORDER = "lastOrderDate";
+    public static final String REVENUE = "annualRevenue";
+    // The rating is derived from the score and has no database column: sort by the score.
+    public static final String CREDIT_RATING = "creditScore";
+    public static final String STATUS = "active";
 
     private static final NumberFormat REVENUE_FORMAT = NumberFormat.getNumberInstance(Locale.GERMANY);
     private static final String DATE_FORMAT = "dd.MM.yyyy";
@@ -39,53 +42,52 @@ public class CustomerGrid extends Grid<Customer> {
                 .setKey(COMPANY)
                 .setHeader("Company")
                 .setComparator(Customer::getCompanyName)
-                .setSortProperty("companyName")
+                .setSortable(true)
                 .setFlexGrow(2);
 
         addColumn(Customer::getContactName)
                 .setKey(CONTACT)
                 .setHeader("Contact")
                 .setComparator(Customer::getContactName)
-                .setSortProperty("contactName");
+                .setSortable(true);
 
         addColumn(c -> c.getAddress().getCity() + ", " + c.getAddress().getCountry())
                 .setKey(LOCATION)
                 .setHeader("Location")
                 .setComparator(Comparator.comparing((Customer c) -> c.getAddress().getCountry())
                         .thenComparing(c -> c.getAddress().getCity()))
-                .setSortProperty("address.country", "address.city");
+                .setSortable(true);
 
         addColumn(new LocalDateRenderer<>(Customer::getCustomerSince, DATE_FORMAT))
                 .setKey(CUSTOMER_SINCE)
                 .setHeader("Customer since")
                 .setComparator(nullsFirst(Customer::getCustomerSince))
-                .setSortProperty("customerSince");
+                .setSortable(true);
 
         addColumn(new LocalDateRenderer<>(Customer::getLastOrderDate, DATE_FORMAT))
                 .setKey(LAST_ORDER)
                 .setHeader("Last order")
                 .setComparator(nullsFirst(Customer::getLastOrderDate))
-                .setSortProperty("lastOrderDate");
+                .setSortable(true);
 
         addColumn(c -> c.getAnnualRevenue() == null ? "" : REVENUE_FORMAT.format(c.getAnnualRevenue()) + " €")
                 .setKey(REVENUE)
                 .setHeader("Annual revenue")
                 .setTextAlign(ColumnTextAlign.END)
                 .setComparator(nullsFirst(Customer::getAnnualRevenue))
-                .setSortProperty("annualRevenue");
+                .setSortable(true);
 
-        // The rating is derived from the score and has no database column: sort by the score.
         addComponentColumn(CustomerGrid::creditBadge)
                 .setKey(CREDIT_RATING)
                 .setHeader("Credit rating")
                 .setComparator(Customer::getCreditScore)
-                .setSortProperty("creditScore");
+                .setSortable(true);
 
         addComponentColumn(CustomerGrid::statusBadge)
                 .setKey(STATUS)
                 .setHeader("Status")
                 .setComparator(Customer::isActive)
-                .setSortProperty("active");
+                .setSortable(true);
 
         addThemeVariants(GridVariant.ROW_STRIPES);
         // Inactive customers are dimmed, see customer-grid.css.
