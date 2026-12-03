@@ -18,12 +18,9 @@ import org.vaadin.demo.views.shared.sourcecode.SourceCodeCard;
 @Menu(order = 2)
 public class HelloWorldView extends HorizontalLayout {
 
-    private TextField name;
-    private Button sayHello;
-
     public HelloWorldView() {
-        name = new TextField("Your name");
-        sayHello = new Button("Say hello");
+        var name = new TextField("Your name");
+        var sayHello = new Button("Say hello");
         sayHello.addClickListener(e -> {
             Notification.show("Hello " + name.getValue());
         });
