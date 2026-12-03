@@ -42,16 +42,31 @@ public class NavAssistantView extends VerticalLayout {
     private static final Map<String, String> DESTINATIONS = new LinkedHashMap<>();
 
     static {
-        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list", "Customer List — all customers in a grid with a simple text filter.");
+        // Customers: the customer list's tabs are part of the URL, so each tab is its own destination.
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/simple", "Customer List, all fields — every customer "
+                + "with all their data in one table.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/lazy", "Customer List, page by page — the same table, "
+                + "loaded only as far as the user scrolls; for browsing many customers quickly.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/formatting", "Customer List, overview — a readable "
+                + "overview with formatted dates and revenue, colored credit rating and status.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/column-filter", "Customer List with column filters — "
+                + "filter right in the column headers: company, contact, location, customer since, last order, "
+                + "minimum revenue, credit rating, status.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/filter-form", "Customer List with search form — combine "
+                + "many criteria: cities, countries, status, credit rating, revenue range, customer since and last "
+                + "order date ranges.");
+        DESTINATIONS.put("vaadin-in-a-nutshell/customer-list/simple-search", "Customer List with quick search — one "
+                + "search field that finds customers by name, contact, e-mail, phone or any part of the address.");
         DESTINATIONS.put("ai-ui/draiv/customer-ai-filter", "Customer List with AI Filter — find customers by describing "
-                + "them, e.g. by city, country, credit rating, revenue or last order.");
+                + "them in plain words, e.g. by city, country, credit rating, revenue or last order.");
+        // Expenses.
         DESTINATIONS.put("ai-ui/examples/nav-assistant", "Navigation-Assistant — chat that explains which view "
                 + "fits the user's request and can open it.");
         DESTINATIONS.put("ai-ui/examples/form-filler", "Form Filler — capture a new expense from free text (e.g. a pasted "
                 + "e-mail or a short description): the AI fills the expense form from it.");
         DESTINATIONS.put("ai-ui/examples/compliance", "Compliance Check — write or improve the description (business "
-                + "purpose) of an expense; the AI checks it against the company expense policy and suggests a "
-                + "compliant wording.");
+                + "purpose) of an expense; the AI checks it against the company expense policy and points out "
+                + "which rules it breaks.");
         DESTINATIONS.put("ai-ui/examples/ai-form-filler", "AI Form Filler — capture a new expense from a receipt photo or "
                 + "scan: upload it and the AI fills the expense form, shows how confident it is and where on the "
                 + "receipt each value was found.");
