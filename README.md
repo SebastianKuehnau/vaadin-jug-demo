@@ -1,128 +1,34 @@
-Here’s a polished version of your README with clearer structure, improved grammar, and a more presentation-friendly style while keeping it concise and developer-focused:
+# vaadin-jug-demo (Vienna Dec 2026)
 
----
+Demo app for the talk **From Java to AI-Assisted Web UIs with Vaadin**: Vaadin Flow, Spring Boot
+and Spring AI, everything written in Java.
 
-# vaadin-jug-demo
+## What's inside
 
-A demo-friendly **Vaadin + Spring Boot** app to showcase how you can build modern, reactive UIs in pure Java.
-Run it locally, explore the examples, and use it as a starting point for your own projects.
+- **Vaadin in a Nutshell**: What is Vaadin?, adding Vaadin to a project, Hello World, and a
+  customer list built step by step (simple grid, lazy loading, formatting, filters, search).
+- **AI-Driven UI**: how an app talks to an LLM, with slides and runnable examples:
+  - *Structured Output*: the AI returns data (text, a Java type, JSON), your code updates the UI.
+  - *Tool Calling*: the AI calls `@Tool` methods that change the UI itself.
+  - *Better UX Examples*: navigation assistant, form filling from free text or a receipt,
+    expense compliance check, AI grid and chart (views marked * use commercial Vaadin components).
+  - *Draiv*: an experimental agent that operates the existing customer search form from a
+    plain-language request.
+- **Source code next to the view**: the code button on the right edge shows the source of the
+  current view.
 
----
+Behind the scenes: Spring AI calls OpenAI from the server, Spring Data JPA reads demo customers and
+expenses from an in-memory H2 database.
 
-## 🛠 Tech Stack
+## Run
 
-* **Java 25**
-* **Spring Boot**
-* **Vaadin Flow**
-* **Spring AI** (with OpenAI integration)
-* **Spring Data JPA**
-* **Maven 3.8.4+** (Maven Wrapper included)
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-* JDK 25+ (recommended: 25)
-* Internet access (for frontend dependencies & AI calls)
-* Maven not required globally → use included `./mvnw`
-* Temporary requirement: a valid **OpenAI API key**
-
-> ℹ️ Vaadin automatically manages frontend tooling during dev builds.
-
----
-
-### 1. Configure AI Access
-
-This project uses **Spring AI**. You need to provide credentials for your chosen AI provider.
-
-Add the properties in `src/main/resources/application.properties` or as environment variables.
-
-Example (OpenAI):
-
-```properties
-spring.ai.openai.api-key=${OPENAI_API_KEY}
-```
-
-👉 For setup instructions, see the [Vaadin AI docs](https://vaadin.com/docs/latest/building-apps/ai/technical-setup).
-
----
-
-### 2. Run in Dev Mode in Terminal
+Requires JDK 25 and an **OpenAI API key** (without it, the app starts but every AI call fails):
 
 ```bash
-./mvnw spring-boot:run
+export OPENAI_API_KEY=sk-...
+./mvnw
 ```
 
-Then open: [http://localhost:8080](http://localhost:8080)
+Then open http://localhost:8090.
 
-> Includes live reload and on-the-fly frontend builds.
-
----
-
-### 3. Run from IDE (recommended)
-
-* Import as **Maven** project
-* Configure OpenAI API key ([docs](https://vaadin.com/docs/latest/building-apps/ai/technical-setup/ide))
-* Run `Application.java` (Spring Boot main class)
-
-💡 Tip: Use **Hotswap Agent** to instantly see code changes in your browser.
-
----
-
-### 4. Production Build & Run
-
-```bash
-./mvnw -Pproduction clean package
-java -jar target/*.jar
-```
-
----
-
-## 📖 What’s Inside
-
-Prebuilt views to showcase Vaadin features:
-
-* **Hello World** – simplest demo view
-* **Person Form** – edit a sample entity
-* **CRUD Example** – grid + form (with `SamplePerson`)
-* **Collaborative CRUD** – concurrent user updates with CE
-* **Data Grid** – filtering, column rendering
-* **Slow Grid** – async data loading
-* **Chat** – messaging between users
-* **AI Chat** – chat with an AI provider, streamed as markdown
-* **AI Integration** – real-world usage examples
-
----
-
-## 📂 Project Structure
-
-```
-src/main/java
- ├─ Application.java        # Spring Boot entry point
- ├─ views/MainView.java     # Base layout (menu + header)
- ├─ views/...               # Vaadin views (UI components)
- ├─ services/...            # Business logic & AI services
- └─ data/...                # Entities & JPA repositories
-
-src/main/resources
- ├─ application.properties  # Config (AI keys etc.)
- └─ db/...                  # Optional SQL init scripts
-
-src/main/frontend
- └─ themes/vaadin-jug-demo  # Custom theme & assets
-```
-
----
-## Troubleshooting
-
-change the vaadin.frontend.hotdeploy=false to vaadin.frontend.hotdeploy=true in the application.properties file to enable hot deploy of the frontend code.
-
-execute the mvn vaadin:dance to clean and rebuild the frontend code.
-
-## 🔗 Useful Links
-
-* [Vaadin Docs](https://vaadin.com/docs)
-* [Spring Boot Docs](https://docs.spring.io/spring-boot/docs/current/reference/html/)
-* [Spring AI Docs](https://docs.spring.io/spring-ai/reference/)
+Production build: `./mvnw -Pproduction clean package && java -jar target/*.jar`
