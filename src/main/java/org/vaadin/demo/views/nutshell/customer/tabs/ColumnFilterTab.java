@@ -3,7 +3,7 @@ package org.vaadin.demo.views.nutshell.customer.tabs;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.HeaderRow;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.BigDecimalField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
@@ -23,7 +23,7 @@ import java.util.Locale;
  * Step 4: filtering by hand, one field under each column header. Every field needs its own UI,
  * listener and query predicate — filtering is not a trivial topic.
  */
-public class ColumnFilterTab extends VerticalLayout {
+public class ColumnFilterTab extends HorizontalLayout {
 
     private final CustomerRepository customerRepository;
     private final CustomerGrid grid = new CustomerGrid();
@@ -80,7 +80,6 @@ public class ColumnFilterTab extends VerticalLayout {
 
         refresh();
         addAndExpand(grid);
-        setPadding(false);
     }
 
     private void refresh() {
