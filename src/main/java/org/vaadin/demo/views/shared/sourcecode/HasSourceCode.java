@@ -18,8 +18,8 @@ public interface HasSourceCode {
     }
 
     /**
-     * Whether the code button stays visible while the side menu is open (trial, so far Customer List
-     * and Hello AI-Driven UI): opening the source closes the menu, opening the menu closes the source,
+     * Whether the code button stays visible while the side menu is open (trial, so far Customer List,
+     * Structured Output Examples and Tool Calling Examples): opening the source closes the menu, opening the menu closes the source,
      * and the panel's close button brings the menu back.
      */
     default boolean sourceButtonAlwaysVisible() {

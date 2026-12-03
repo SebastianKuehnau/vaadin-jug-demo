@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.helloaidrivenui.tabs;
+package org.vaadin.demo.views.aiui.structuredoutputexamples.tabs;
 
 import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.combobox.ComboBox;

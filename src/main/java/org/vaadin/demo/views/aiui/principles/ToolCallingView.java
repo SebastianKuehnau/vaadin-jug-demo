@@ -1,6 +1,6 @@
 package org.vaadin.demo.views.aiui.principles;
 
-import org.vaadin.demo.views.aiui.helloaidrivenui.HelloAiDrivenUiView;
+import org.vaadin.demo.views.aiui.toolcallingexamples.ToolCallingExamplesView;
 import static org.vaadin.demo.views.aiui.principles.SlideParts.*;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
@@ -16,14 +16,14 @@ import com.vaadin.flow.router.Route;
  */
 @Route("ai-ui/tool-calling")
 @PageTitle("Tool Calling")
-@Menu(order = 3)
+@Menu(order = 4)
 @StyleSheet("views/ai-principles.css")
 public class ToolCallingView extends Div {
 
     public ToolCallingView() {
         addClassNames("ai-principles-view", "tools-slide");
 
-        var slide = slide(HelloAiDrivenUiView.class, "How does AI talk to Vaadin?", "The AI calls your Java",
+        var slide = slide(ToolCallingExamplesView.class, "How does AI talk to Vaadin?", "The AI calls your Java",
                 section("Tool calling", "several small round trips, the model decides each step"),
                 box("box--app", "Vaadin app", "runs each @Tool method,", "updates the UI"),
                 box("box--llm", "LLM", "picks the next tool or", "answers"));

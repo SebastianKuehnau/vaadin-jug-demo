@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.helloaidrivenui.tabs;
+package org.vaadin.demo.views.aiui.structuredoutputexamples.tabs;
 
 import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.UI;
@@ -7,7 +7,7 @@ import com.vaadin.flow.component.textfield.TextArea;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 
-/** 5. The answer token by token, while the model is still writing. */
+/** 4. The answer token by token, while the model is still writing. */
 public class StreamingTab extends VerticalLayout {
 
     private final TextArea resultArea = new TextArea("Result");

@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.helloaidrivenui;
+package org.vaadin.demo.views.aiui.structuredoutputexamples;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.dependency.StyleSheet;
@@ -12,12 +12,11 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.vaadin.demo.views.aiui.AiUiView;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.AsyncTab;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.JsonTab;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.NumberTab;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.StreamingTab;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.TextTab;
-import org.vaadin.demo.views.aiui.helloaidrivenui.tabs.ToolCallingTab;
+import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.AsyncTab;
+import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.JsonTab;
+import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.NumberTab;
+import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.StreamingTab;
+import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.TextTab;
 import org.vaadin.demo.views.shared.sourcecode.HasSourceCode;
 
 import java.util.HashMap;
@@ -25,31 +24,31 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The smallest possible AI-driven UI, one tab per way to call the AI: text, a Java type, in the
- * background, through a tool, streamed, and as a JSON record. The selected tab is part of the URL
- * ({@code /ai-ui/hello-ai-driven-ui/tools}); the source code panel shows the selected tab's code.
+ * The smallest possible AI-driven UI, one tab per way to get an answer from the AI: text, a Java type,
+ * in the background, streamed, and as enforced JSON. The selected tab is part of the URL
+ * ({@code /ai-ui/structured-output-examples/json}); the source code panel shows the selected tab's code.
+ * Tool calling has its own view, {@code ToolCallingExamplesView}.
  */
-@Route("ai-ui/hello-ai-driven-ui/:tab?")
-@PageTitle("Hello AI-Driven UI (code)")
-@Menu(order = 4, parent = AiUiView.class)
-@StyleSheet("views/hello-ai-driven-ui.css")
-public class HelloAiDrivenUiView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {
+@Route("ai-ui/structured-output-examples/:tab?")
+@PageTitle("Structured Output Examples")
+@Menu(order = 3, parent = AiUiView.class)
+@StyleSheet("views/structured-output-examples.css")
+public class StructuredOutputExamplesView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {
 
     private final TabSheet tabSheet = new TabSheet();
     private final Map<String, Tab> tabs = new HashMap<>();
 
-    public HelloAiDrivenUiView(OpenAiResponsesChatModel chatModel) {
+    public StructuredOutputExamplesView(OpenAiResponsesChatModel chatModel) {
         addTab("text", "1. Text", new TextTab(chatModel));
         addTab("number", "2. Number", new NumberTab(chatModel));
         addTab("async", "3. Async", new AsyncTab(chatModel));
-        addTab("tools", "4. Tool Calling", new ToolCallingTab(chatModel));
-        addTab("streaming", "5. Streaming", new StreamingTab(chatModel));
-        addTab("json", "6. JSON", new JsonTab(chatModel));
+        addTab("streaming", "4. Streaming", new StreamingTab(chatModel));
+        addTab("json", "5. JSON", new JsonTab(chatModel));
 
         // Keep the URL and the source code panel in sync with the selected tab.
         tabSheet.addSelectedChangeListener(event -> {
             event.getSelectedTab().getId().ifPresent(id -> getUI().ifPresent(ui -> ui.getPage().getHistory()
-                    .replaceState(null, "ai-ui/hello-ai-driven-ui/" + id)));
+                    .replaceState(null, "ai-ui/structured-output-examples/" + id)));
             HasSourceCode.sourceChanged(this);
         });
 

@@ -88,7 +88,7 @@ vaadin-app-layout[drawer-opened] .source-button:not(.source-button--always),
   display: none;
 }
 
-/* Always visible variant (so far Customer List and Hello AI-Driven UI): a bit more prominent, white icon on blue. */
+/* Always visible variant (so far Customer List, Structured and Tool Calling Examples): a bit more prominent, white icon on blue. */
 .source-button--always {
   --vaadin-button-text-color: white;
   background: #0968f6;

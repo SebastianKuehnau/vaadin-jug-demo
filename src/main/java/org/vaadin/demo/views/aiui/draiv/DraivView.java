@@ -14,7 +14,7 @@ import org.vaadin.demo.views.aiui.draiv.customeraifilter.CustomerAiFilterView;
  */
 @Route("ai-ui/draiv")
 @PageTitle("Draiv")
-@Menu(order = 6)
+@Menu(order = 7)
 public class DraivView extends Div implements BeforeEnterObserver {
 
     @Override

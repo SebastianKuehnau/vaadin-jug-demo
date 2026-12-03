@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.helloaidrivenui.tabs;
+package org.vaadin.demo.views.aiui.structuredoutputexamples.tabs;
 
 import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.UI;
@@ -14,7 +14,7 @@ import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.IntStream;
 
-/** 6. Enforced JSON: the API makes the model answer in the record. */
+/** 5. Enforced JSON: the API makes the model answer in the record. */
 public class JsonTab extends VerticalLayout {
 
     private final ComboBox<Integer> resultCombo = new ComboBox<>(

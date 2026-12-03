@@ -1,4 +1,4 @@
-package org.vaadin.demo.views.aiui.helloaidrivenui.tabs;
+package org.vaadin.demo.views.aiui.structuredoutputexamples.tabs;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
