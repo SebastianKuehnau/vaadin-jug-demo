@@ -3,6 +3,7 @@ package org.vaadin.demo.views.aiui.draiv.customeraifilter;
 import com.vaadin.draiv.ai.ui.AgentScope;
 import com.vaadin.draiv.ai.ui.AiGoalBar;
 import com.vaadin.draiv.ai.ui.UiAssistant;
+import com.vaadin.flow.automation.indication.ChangeIndication;
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.details.Details;
@@ -86,6 +87,7 @@ public class CustomerAiFilterView extends VerticalLayout {
                 + "and revenue over 100k\"");
         // The agent sees and drives the search form only, never the grid or the rest of the page.
         aiBar.setScope(AgentScope.within(searchForm));
+        aiBar.setChangeIndication(ChangeIndication.IndicationStyle.FLASH);
         // Keep the request in the prompt, so it can be refined.
         aiBar.setClearPromptOnSuccess(false);
         //reset when clear button is pressed

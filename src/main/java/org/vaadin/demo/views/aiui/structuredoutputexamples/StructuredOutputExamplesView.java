@@ -11,7 +11,7 @@ import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
-import org.vaadin.demo.views.aiui.AiUiView;
+import org.vaadin.demo.views.aiui.principles.StructuredOutputView;
 import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.AsyncTab;
 import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.JsonTab;
 import org.vaadin.demo.views.aiui.structuredoutputexamples.tabs.NumberTab;
@@ -26,12 +26,13 @@ import java.util.Map;
 /**
  * The smallest possible AI-driven UI, one tab per way to get an answer from the AI: text, a Java type,
  * in the background, streamed, and as enforced JSON. The selected tab is part of the URL
- * ({@code /ai-ui/structured-output-examples/json}); the source code panel shows the selected tab's code.
+ * ({@code /ai-ui/structured-output/examples/json}); the source code panel shows the selected tab's code.
  * Tool calling has its own view, {@code ToolCallingExamplesView}.
  */
-@Route("ai-ui/structured-output-examples/:tab?")
+@Route("ai-ui/structured-output/examples/:tab?")
 @PageTitle("Structured Output Examples")
-@Menu(order = 3, parent = AiUiView.class)
+// Nested below the Structured Output slide in the side menu.
+@Menu(title = "Examples", order = 1, parent = StructuredOutputView.class)
 @StyleSheet("views/structured-output-examples.css")
 public class StructuredOutputExamplesView extends VerticalLayout implements BeforeEnterObserver, HasSourceCode {
 
@@ -48,7 +49,7 @@ public class StructuredOutputExamplesView extends VerticalLayout implements Befo
         // Keep the URL and the source code panel in sync with the selected tab.
         tabSheet.addSelectedChangeListener(event -> {
             event.getSelectedTab().getId().ifPresent(id -> getUI().ifPresent(ui -> ui.getPage().getHistory()
-                    .replaceState(null, "ai-ui/structured-output-examples/" + id)));
+                    .replaceState(null, "ai-ui/structured-output/examples/" + id)));
             HasSourceCode.sourceChanged(this);
         });
 

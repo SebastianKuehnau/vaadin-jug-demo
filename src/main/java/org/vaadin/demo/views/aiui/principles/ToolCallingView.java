@@ -16,7 +16,7 @@ import com.vaadin.flow.router.Route;
  */
 @Route("ai-ui/tool-calling")
 @PageTitle("Tool Calling")
-@Menu(order = 4)
+@Menu(order = 3)
 @StyleSheet("views/ai-principles.css")
 public class ToolCallingView extends Div {
 

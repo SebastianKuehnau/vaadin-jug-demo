@@ -14,7 +14,7 @@ import com.vaadin.flow.router.Route;
  */
 @Route("ai-ui/examples")
 @PageTitle("Better UX Examples")
-@Menu(order = 6)
+@Menu(order = 4)
 public class ExamplesView extends Div implements BeforeEnterObserver {
 
     @Override
